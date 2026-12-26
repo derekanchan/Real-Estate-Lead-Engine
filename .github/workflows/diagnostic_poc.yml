@@ -1,0 +1,35 @@
+name: Diagnostic POC
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: diagnostic-poc
+  cancel-in-progress: false
+
+jobs:
+  run-diagnostic:
+    name: Execute Diagnostic Test Suite
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install '.[dev]'
+
+      - name: Run Database Configuration Diagnostic Test
+        run: |
+          pytest app/tests/test_database_config.py -v

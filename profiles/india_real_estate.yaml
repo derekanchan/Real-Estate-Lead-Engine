@@ -1,0 +1,132 @@
+market: india
+name: India Real Estate Lead Engine
+description: Configuration-driven market profile for Indian residential, commercial, Grade-A office, RERA-registered, and industrial/warehousing leads.
+currency: INR
+display_units:
+  - lakhs
+  - crores
+lakhs_per_crore: 100
+postal_code_label: PIN code
+postal_code_pattern: '^[1-9]\d{5}$'
+
+property_types:
+  - residential
+  - commercial
+  - office_it_park
+  - warehouse_logistics
+  - plotted_development
+  - retail
+
+transaction_statuses:
+  - ready_to_move
+  - under_construction
+  - new_launch
+  - rera_registered
+  - commercial_lease
+
+locations:
+  cities:
+    - Bengaluru
+    - Mumbai
+    - Pune
+    - Hyderabad
+    - Gurugram
+    - Noida
+    - Chennai
+    - Ahmedabad
+  micro_markets:
+    - Whitefield
+    - Outer Ring Road
+    - Sarjapur
+    - BKC
+    - Lower Parel
+    - Thane
+    - Hinjewadi
+    - Baner
+    - HITEC City
+    - Gachibowli
+    - Golf Course Extension
+    - Cyber City
+    - Sector 62
+  pin_prefixes:
+    - "560"
+    - "400"
+    - "411"
+    - "500"
+    - "122"
+    - "201"
+    - "600"
+
+keywords:
+  high_intent:
+    - rera
+    - ready-to-move
+    - ready to move
+    - under-construction
+    - under construction
+    - crore
+    - lakh
+    - carpet area
+    - grade a office
+    - commercial lease
+    - occupancy certificate
+  property_signals:
+    - rera registration
+    - pin code
+    - sq ft
+    - bhk
+    - fsi
+    - far
+    - commencement certificate
+    - builder floor
+    - maharera
+    - k-rera
+  negative_signals:
+    - unregistered broker
+    - spam
+    - do not disturb
+    - dnd
+    - test entry
+
+rera_fields:
+  registration_id_field: rera_registration_id
+  authority_field: rera_authority
+  registration_pattern: '^(?:PRM|PR|RERA|P\d{3}|REG)[A-Z0-9/-]{5,}$'
+  authorities:
+    - MahaRERA
+    - K-RERA
+    - UP-RERA
+    - HRERA
+    - TS-RERA
+    - GujRERA
+    - TNRERA
+
+required_fields:
+  - id
+  - title
+  - location
+
+optional_signal_fields:
+  - pin_code
+  - property_type
+  - transaction_status
+  - budget_inr_lakhs
+  - rera_registration_id
+  - rera_authority
+
+scoring_weights:
+  keyword_match: 0.25
+  location_match: 0.20
+  budget_or_ticket_size: 0.25
+  rera_verification_signal: 0.20
+  data_completeness: 0.10
+
+thresholds:
+  min_ticket_inr_lakhs: 75
+  high_priority_score: 75.0
+  review_priority_score: 50.0
+
+compliance_fields:
+  - dpdp_consent
+  - dnd_checked
+  - rera_disclosed

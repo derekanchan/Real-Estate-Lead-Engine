@@ -1,0 +1,110 @@
+market: us
+name: US Real Estate Lead Engine
+description: Configuration-driven market profile for US residential, commercial, multifamily, and permit-driven real estate leads.
+currency: USD
+currency_unit: dollars
+postal_code_label: ZIP code
+postal_code_pattern: '^\d{5}(?:-\d{4})?$'
+
+property_types:
+  - residential
+  - commercial
+  - multifamily
+  - industrial
+  - mixed_use
+  - land
+
+transaction_statuses:
+  - for_sale
+  - for_lease
+  - new_development
+  - permit_issued
+  - expansion_signal
+
+locations:
+  states:
+    - TX
+    - FL
+    - AZ
+    - NC
+    - CO
+    - GA
+    - TN
+    - CA
+    - NY
+  metros:
+    - Austin
+    - Miami
+    - Phoenix
+    - Charlotte
+    - Denver
+    - Dallas
+    - Atlanta
+    - Nashville
+    - Tampa
+  zip_prefixes:
+    - "787"
+    - "331"
+    - "850"
+    - "282"
+    - "802"
+    - "752"
+
+keywords:
+  high_intent:
+    - building permit
+    - commercial lease
+    - brokerage hiring
+    - acquisition
+    - multifamily
+    - development approval
+    - tenant improvement
+    - rezoning
+    - certificate of occupancy
+  property_signals:
+    - sqft
+    - sq ft
+    - cap rate
+    - noi
+    - zoning
+    - escrow
+    - permit valuation
+    - broker of record
+    - zip code
+  negative_signals:
+    - spam
+    - test lead
+    - unsubscribed
+    - do not call
+    - fake
+
+required_fields:
+  - id
+  - title
+  - location
+
+optional_signal_fields:
+  - zip_code
+  - property_type
+  - transaction_status
+  - permit_value_usd
+  - budget_usd
+  - hiring_signal
+
+scoring_weights:
+  keyword_match: 0.30
+  location_match: 0.20
+  budget_or_permit_value: 0.25
+  brokerage_hiring_signal: 0.15
+  data_completeness: 0.10
+
+thresholds:
+  min_permit_value_usd: 250000
+  min_budget_usd: 300000
+  high_priority_score: 75.0
+  review_priority_score: 50.0
+
+compliance_fields:
+  - can_spam_consent
+  - tcpa_consent
+  - fair_housing_checked

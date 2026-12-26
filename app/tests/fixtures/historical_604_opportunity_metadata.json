@@ -1,0 +1,2418 @@
+[
+  {
+    "opportunity_id": "d0b7a6cc-571f-487c-b514-e567129ce393",
+    "evaluated_at": "2026-09-26T16:57:32.721646+00:00"
+  },
+  {
+    "opportunity_id": "5041f88a-ec7e-4ef7-abc8-edaeff68acf0",
+    "evaluated_at": "2026-09-26T16:57:32.918146+00:00"
+  },
+  {
+    "opportunity_id": "b8d07784-2913-4341-a32b-abd7c78b4115",
+    "evaluated_at": "2026-09-26T16:57:33.064375+00:00"
+  },
+  {
+    "opportunity_id": "40347613-faed-4304-9a15-4aa328767bec",
+    "evaluated_at": "2026-09-26T16:55:21.687134+00:00"
+  },
+  {
+    "opportunity_id": "fd0a8bac-723c-4315-92d3-425b0cc5e31a",
+    "evaluated_at": "2026-09-26T16:57:33.247113+00:00"
+  },
+  {
+    "opportunity_id": "0eef9473-1331-4fed-b402-696595c867bd",
+    "evaluated_at": "2026-08-27T15:27:53.924369+00:00"
+  },
+  {
+    "opportunity_id": "36030f43-12d8-4420-af1f-83c2223684aa",
+    "evaluated_at": "2026-08-27T15:28:43.885136+00:00"
+  },
+  {
+    "opportunity_id": "4718d470-5b46-46d9-877f-9228f1725a0c",
+    "evaluated_at": "2026-08-27T15:28:52.355054+00:00"
+  },
+  {
+    "opportunity_id": "4b4213a2-912c-48a3-84e1-f33fefda02cb",
+    "evaluated_at": "2026-08-27T15:27:56.281972+00:00"
+  },
+  {
+    "opportunity_id": "c7cf9b2e-4c5e-44b0-8803-9b85d489dab2",
+    "evaluated_at": "2026-09-10T20:46:35.119893+00:00"
+  },
+  {
+    "opportunity_id": "7a57fe3e-d4e4-48a6-9943-4c8df76ea2d7",
+    "evaluated_at": "2026-08-27T15:28:56.366796+00:00"
+  },
+  {
+    "opportunity_id": "82c54b9f-52cf-4fd1-97e0-497e2403cd1e",
+    "evaluated_at": "2026-08-27T15:29:18.842855+00:00"
+  },
+  {
+    "opportunity_id": "8b5fffca-0f76-44c0-b1fb-40b0c3e43172",
+    "evaluated_at": "2026-09-26T16:54:10.04818+00:00"
+  },
+  {
+    "opportunity_id": "0352a700-82cd-48e5-bd9b-b28904524615",
+    "evaluated_at": "2026-09-26T16:54:10.167757+00:00"
+  },
+  {
+    "opportunity_id": "8326c8e0-0aba-4658-acd4-163366ff812a",
+    "evaluated_at": "2026-08-27T15:28:41.5906+00:00"
+  },
+  {
+    "opportunity_id": "bb330727-92d3-4119-a56a-94f34d62eb71",
+    "evaluated_at": "2026-08-27T15:27:54.95865+00:00"
+  },
+  {
+    "opportunity_id": "5c3b3a1b-eb48-44f8-9b84-915e54c3887c",
+    "evaluated_at": "2026-09-26T16:55:20.531111+00:00"
+  },
+  {
+    "opportunity_id": "30ccda37-b76b-43a3-8bd0-9f4e6955f2be",
+    "evaluated_at": "2026-09-26T16:55:20.759843+00:00"
+  },
+  {
+    "opportunity_id": "dadf51b1-07e3-4145-a943-8d4ff862e97e",
+    "evaluated_at": "2026-09-26T16:55:20.967435+00:00"
+  },
+  {
+    "opportunity_id": "0d90025c-aec3-47f6-8266-2c40548af13f",
+    "evaluated_at": "2026-09-26T16:55:21.125437+00:00"
+  },
+  {
+    "opportunity_id": "f37a7827-1bcd-4841-9a7a-32a0923eb1d4",
+    "evaluated_at": "2026-09-26T16:55:21.323573+00:00"
+  },
+  {
+    "opportunity_id": "b7340121-bd62-4c3f-93c1-f570195a0bbc",
+    "evaluated_at": "2026-09-26T16:55:21.514558+00:00"
+  },
+  {
+    "opportunity_id": "cc6d127d-1265-40c0-ac0a-056fa46bded2",
+    "evaluated_at": "2026-08-27T15:27:53.235353+00:00"
+  },
+  {
+    "opportunity_id": "ccf7553e-3192-410b-bae9-b4bc824034d6",
+    "evaluated_at": "2026-08-27T15:28:46.176619+00:00"
+  },
+  {
+    "opportunity_id": "ec444502-6864-424a-b8e6-a8d6da5ef645",
+    "evaluated_at": "2026-08-27T15:29:01.325151+00:00"
+  },
+  {
+    "opportunity_id": "82c13067-a425-432a-ad83-5fa8d3ecdd70",
+    "evaluated_at": "2026-09-02T07:28:19.060009+00:00"
+  },
+  {
+    "opportunity_id": "ad3746bc-3481-4e36-9a75-a8d2c698f2c3",
+    "evaluated_at": "2026-09-02T07:28:23.204783+00:00"
+  },
+  {
+    "opportunity_id": "14fa8a44-bd51-4dae-81f1-a7fbd5a522a3",
+    "evaluated_at": "2026-09-10T19:38:33.401955+00:00"
+  },
+  {
+    "opportunity_id": "b5af0132-8dbc-4329-b65b-52947d825460",
+    "evaluated_at": "2026-09-10T19:38:33.947122+00:00"
+  },
+  {
+    "opportunity_id": "cdefa955-6a44-49ee-893a-59924428153b",
+    "evaluated_at": "2026-09-10T19:38:34.146855+00:00"
+  },
+  {
+    "opportunity_id": "b10bc0a8-7b91-4a0d-a045-ed274f28e5c1",
+    "evaluated_at": "2026-09-10T19:38:34.406565+00:00"
+  },
+  {
+    "opportunity_id": "c645e85d-d2f8-4c7b-a4d9-fe2971eeaaff",
+    "evaluated_at": "2026-09-10T19:38:34.95305+00:00"
+  },
+  {
+    "opportunity_id": "f68a997f-b434-4966-a5bf-450f72df13f5",
+    "evaluated_at": "2026-09-10T19:38:35.353828+00:00"
+  },
+  {
+    "opportunity_id": "27c59fa1-e418-4a70-af4e-d7b49c38b452",
+    "evaluated_at": "2026-08-27T15:29:06.273506+00:00"
+  },
+  {
+    "opportunity_id": "d6123189-d357-4986-87dc-89dcb7b8b834",
+    "evaluated_at": "2026-09-10T19:38:34.550037+00:00"
+  },
+  {
+    "opportunity_id": "48f88042-f4cc-4864-a294-be1142e44c7c",
+    "evaluated_at": "2026-09-10T19:38:35.49886+00:00"
+  },
+  {
+    "opportunity_id": "ee0c1280-1bc8-4155-9ce1-891fb24bf5de",
+    "evaluated_at": "2026-09-10T19:38:35.668435+00:00"
+  },
+  {
+    "opportunity_id": "2e641ec9-5902-4aed-9744-0dca875ecdbd",
+    "evaluated_at": "2026-09-10T19:38:35.967344+00:00"
+  },
+  {
+    "opportunity_id": "dce87fbc-f4a8-46d8-8868-4be6729cea77",
+    "evaluated_at": "2026-09-10T19:38:36.163904+00:00"
+  },
+  {
+    "opportunity_id": "11a82b9d-08dc-476d-96d4-e1fc985fb466",
+    "evaluated_at": "2026-09-10T19:38:36.333642+00:00"
+  },
+  {
+    "opportunity_id": "47ab898d-eaca-48d2-8968-449c3e3ccb16",
+    "evaluated_at": "2026-09-10T19:38:36.768016+00:00"
+  },
+  {
+    "opportunity_id": "d7403632-89bb-4907-8658-f0aac5765e93",
+    "evaluated_at": "2026-09-10T19:38:37.34654+00:00"
+  },
+  {
+    "opportunity_id": "d50ba4be-682f-4cdd-845d-3e93afcda883",
+    "evaluated_at": "2026-09-10T19:38:37.604373+00:00"
+  },
+  {
+    "opportunity_id": "540fa48e-f3f4-48bf-8bbb-a93b9c41862f",
+    "evaluated_at": "2026-09-10T19:38:37.875403+00:00"
+  },
+  {
+    "opportunity_id": "7647b73b-082d-4c05-b534-2b2803859782",
+    "evaluated_at": "2026-09-10T19:38:34.739184+00:00"
+  },
+  {
+    "opportunity_id": "e1bfc5f2-7cec-4b3b-9adf-dcd167399cb1",
+    "evaluated_at": "2026-09-26T16:57:32.471605+00:00"
+  },
+  {
+    "opportunity_id": "0df1fbff-f6d3-4aa5-b0aa-71e53e7e451a",
+    "evaluated_at": "2026-09-26T16:57:33.521987+00:00"
+  },
+  {
+    "opportunity_id": "bc27834d-dab8-4c38-b1bb-a774c66861fe",
+    "evaluated_at": "2026-09-26T16:57:33.728147+00:00"
+  },
+  {
+    "opportunity_id": "dd5059fa-e57a-4a0f-b784-f34d499df9e0",
+    "evaluated_at": "2026-09-10T19:38:41.542014+00:00"
+  },
+  {
+    "opportunity_id": "dd219864-a50c-4154-9590-72bc60ec188d",
+    "evaluated_at": "2026-09-10T19:38:41.699751+00:00"
+  },
+  {
+    "opportunity_id": "732c2f2f-69f0-493f-8fc9-1bcc5cf78fa1",
+    "evaluated_at": "2026-09-26T16:54:10.325032+00:00"
+  },
+  {
+    "opportunity_id": "a549fabd-dc9c-40f8-83ef-b274c254f1e4",
+    "evaluated_at": "2026-09-26T16:55:21.859522+00:00"
+  },
+  {
+    "opportunity_id": "9c9894b6-c940-469b-8718-9e0ae795a4a1",
+    "evaluated_at": "2026-09-26T16:55:21.986838+00:00"
+  },
+  {
+    "opportunity_id": "b32b6c9a-ade9-4d9f-a86d-12515ed143b1",
+    "evaluated_at": "2026-09-10T19:38:38.084988+00:00"
+  },
+  {
+    "opportunity_id": "c29f0714-2778-48b8-9498-4423ab26cf66",
+    "evaluated_at": "2026-09-10T19:38:42.596065+00:00"
+  },
+  {
+    "opportunity_id": "f685a852-7ac9-4f8c-a438-b6efa891f377",
+    "evaluated_at": "2026-09-10T19:38:43.070925+00:00"
+  },
+  {
+    "opportunity_id": "92d0ced6-6add-4527-879f-03df7063ccd8",
+    "evaluated_at": "2026-09-10T19:38:43.570685+00:00"
+  },
+  {
+    "opportunity_id": "342350db-e727-474b-aa84-81f07ea07ac0",
+    "evaluated_at": "2026-09-10T19:38:44.355154+00:00"
+  },
+  {
+    "opportunity_id": "2503cef8-a3cf-4c0c-b859-751eebc39b2b",
+    "evaluated_at": "2026-09-10T19:38:44.594271+00:00"
+  },
+  {
+    "opportunity_id": "a5fc7bd6-84c6-49e8-8556-edb9577f46bd",
+    "evaluated_at": "2026-09-10T19:38:44.769061+00:00"
+  },
+  {
+    "opportunity_id": "cb457fd0-b891-46b6-97cb-54d2d7545b6b",
+    "evaluated_at": "2026-09-10T19:38:44.951279+00:00"
+  },
+  {
+    "opportunity_id": "b440e7cd-e855-48c9-8cef-90282983ae83",
+    "evaluated_at": "2026-09-10T19:38:45.163413+00:00"
+  },
+  {
+    "opportunity_id": "c58de117-8825-4cd5-bc60-7bf2e3bff83b",
+    "evaluated_at": "2026-09-10T19:38:45.823483+00:00"
+  },
+  {
+    "opportunity_id": "a3cebd16-f4bf-46da-afee-cd385a43e631",
+    "evaluated_at": "2026-09-10T19:38:45.979553+00:00"
+  },
+  {
+    "opportunity_id": "3d78510a-2001-4d40-88cb-e89e8d247b08",
+    "evaluated_at": "2026-09-10T19:38:46.15307+00:00"
+  },
+  {
+    "opportunity_id": "2920ad21-3c8d-4d6a-b8b3-b7c964de6099",
+    "evaluated_at": "2026-09-10T19:38:46.3186+00:00"
+  },
+  {
+    "opportunity_id": "aaf01dd6-3b5d-4907-ac2d-4b19420a6a6c",
+    "evaluated_at": "2026-09-10T19:38:46.510713+00:00"
+  },
+  {
+    "opportunity_id": "4346eea5-0b98-4506-9931-0c85a310846a",
+    "evaluated_at": "2026-09-10T19:38:46.93256+00:00"
+  },
+  {
+    "opportunity_id": "ae96374e-0e6c-47fe-a2b4-02a2b19cdfb6",
+    "evaluated_at": "2026-09-10T19:38:47.229334+00:00"
+  },
+  {
+    "opportunity_id": "057f6366-8248-4a9f-bf53-baa967b94efd",
+    "evaluated_at": "2026-09-10T19:38:47.45452+00:00"
+  },
+  {
+    "opportunity_id": "a37b2218-9316-447a-b7b3-5fcbc25ba67a",
+    "evaluated_at": "2026-09-10T19:38:47.584488+00:00"
+  },
+  {
+    "opportunity_id": "ee375d9e-cd7a-413e-8417-de0b57644c4b",
+    "evaluated_at": "2026-09-10T19:38:47.739485+00:00"
+  },
+  {
+    "opportunity_id": "4ff675b3-25ea-4e23-811b-f1aaa0d7dc1e",
+    "evaluated_at": "2026-09-10T19:38:48.631406+00:00"
+  },
+  {
+    "opportunity_id": "8f721215-f33d-44f1-b475-fd9ce78fd2f6",
+    "evaluated_at": "2026-09-10T19:38:48.794115+00:00"
+  },
+  {
+    "opportunity_id": "0849d408-13e9-4431-8dfd-478059ae1f14",
+    "evaluated_at": "2026-09-10T19:38:49.879008+00:00"
+  },
+  {
+    "opportunity_id": "3454e881-1150-44bd-a67f-128da1e44cc1",
+    "evaluated_at": "2026-09-10T19:38:50.064778+00:00"
+  },
+  {
+    "opportunity_id": "18f485f1-fbd3-4f4a-8f14-a0ee8286e42a",
+    "evaluated_at": "2026-09-10T19:38:50.276404+00:00"
+  },
+  {
+    "opportunity_id": "e7d9dba2-25e4-4386-bb9a-0897459fa4b4",
+    "evaluated_at": "2026-09-10T19:38:50.437009+00:00"
+  },
+  {
+    "opportunity_id": "a1c6c0ee-ae00-462b-90d7-0bff97314dd6",
+    "evaluated_at": "2026-09-10T19:38:50.59616+00:00"
+  },
+  {
+    "opportunity_id": "922947b2-4ad6-496b-88b5-17ff7c3db1cf",
+    "evaluated_at": "2026-09-10T19:38:50.995478+00:00"
+  },
+  {
+    "opportunity_id": "c578bf4a-451c-4644-8dd2-960d911bacd8",
+    "evaluated_at": "2026-09-10T19:38:51.194399+00:00"
+  },
+  {
+    "opportunity_id": "34a4ca3e-dfa8-4f23-b52e-673fdce8e880",
+    "evaluated_at": "2026-09-10T19:38:51.346948+00:00"
+  },
+  {
+    "opportunity_id": "d8aa111f-f3a5-4f59-8430-68813df3006e",
+    "evaluated_at": "2026-09-10T19:38:51.779824+00:00"
+  },
+  {
+    "opportunity_id": "3e294db3-99cc-407b-bce8-ecc1e901563f",
+    "evaluated_at": "2026-09-10T19:38:52.017109+00:00"
+  },
+  {
+    "opportunity_id": "8deb07a3-247d-4cb0-995b-e0e47bdb6d1d",
+    "evaluated_at": "2026-09-10T19:38:52.268105+00:00"
+  },
+  {
+    "opportunity_id": "379c14eb-2893-4b11-a138-1cfdebbe1ef2",
+    "evaluated_at": "2026-09-10T19:38:52.602339+00:00"
+  },
+  {
+    "opportunity_id": "55b1a978-d75a-43c2-a8a4-5f379a751d8d",
+    "evaluated_at": "2026-09-10T19:38:52.742921+00:00"
+  },
+  {
+    "opportunity_id": "ab961250-d5f4-4704-8aab-14d68a801083",
+    "evaluated_at": "2026-09-10T19:38:53.1614+00:00"
+  },
+  {
+    "opportunity_id": "1c4d859f-6329-4868-9dd3-02b8c7bf3e0e",
+    "evaluated_at": "2026-09-10T19:38:53.317361+00:00"
+  },
+  {
+    "opportunity_id": "bf5e23f9-1727-4949-a5b7-3fac498ee82d",
+    "evaluated_at": "2026-09-10T19:38:42.099392+00:00"
+  },
+  {
+    "opportunity_id": "ab79f678-72da-4bf4-8367-33531b87e24f",
+    "evaluated_at": "2026-09-10T19:38:41.337313+00:00"
+  },
+  {
+    "opportunity_id": "61079124-3cc3-4dae-bf71-5d7dcbfcd762",
+    "evaluated_at": "2026-09-10T19:38:47.07172+00:00"
+  },
+  {
+    "opportunity_id": "16d85968-cdd3-45ba-80f5-dfbd9a47e703",
+    "evaluated_at": "2026-09-10T19:38:45.360066+00:00"
+  },
+  {
+    "opportunity_id": "67cb059e-ed5d-4063-9289-3d55a9161e62",
+    "evaluated_at": "2026-09-10T19:38:50.817309+00:00"
+  },
+  {
+    "opportunity_id": "842f99e4-c7ea-4d4e-8df1-86d40578da38",
+    "evaluated_at": "2026-09-10T19:38:52.418032+00:00"
+  },
+  {
+    "opportunity_id": "867fa409-dbfe-48bc-9bfa-d32ff0904df1",
+    "evaluated_at": "2026-09-10T19:38:41.840731+00:00"
+  },
+  {
+    "opportunity_id": "9fea7d1f-83f6-4697-9053-490d62dcf5bc",
+    "evaluated_at": "2026-09-10T19:38:49.036077+00:00"
+  },
+  {
+    "opportunity_id": "22da4dd0-b052-4255-91b1-d3401a105c98",
+    "evaluated_at": "2026-09-10T19:38:49.218788+00:00"
+  },
+  {
+    "opportunity_id": "6e4998b9-bda0-4e27-809f-44620e9fb8f5",
+    "evaluated_at": "2026-09-10T19:38:53.454162+00:00"
+  },
+  {
+    "opportunity_id": "3649d0ba-8826-4b19-8884-7386f950e5ad",
+    "evaluated_at": "2026-09-10T19:38:53.932209+00:00"
+  },
+  {
+    "opportunity_id": "f527357b-a8eb-471e-99f2-10aefd0029ef",
+    "evaluated_at": "2026-09-10T19:38:54.101693+00:00"
+  },
+  {
+    "opportunity_id": "3c69b9f1-09dc-4cf2-80ba-cc7a37dfe9d6",
+    "evaluated_at": "2026-09-10T19:38:54.415624+00:00"
+  },
+  {
+    "opportunity_id": "0e0ad595-58d4-4772-af28-0662a65a8190",
+    "evaluated_at": "2026-09-10T19:38:54.587782+00:00"
+  },
+  {
+    "opportunity_id": "9b02b053-c46d-42ba-b44e-bbf6a28101ac",
+    "evaluated_at": "2026-09-10T19:38:55.369485+00:00"
+  },
+  {
+    "opportunity_id": "c47d9dee-66e7-4a11-8505-d60e8c85023f",
+    "evaluated_at": "2026-09-10T19:38:55.924576+00:00"
+  },
+  {
+    "opportunity_id": "f4b4edf3-e083-405b-adf8-a6a8ccab91ff",
+    "evaluated_at": "2026-09-10T19:38:56.347981+00:00"
+  },
+  {
+    "opportunity_id": "363c2b1e-e4c8-4305-baae-3c254e2f2aef",
+    "evaluated_at": "2026-09-10T19:38:56.565778+00:00"
+  },
+  {
+    "opportunity_id": "2a365b25-ca9f-432d-a6a6-613cf5f15392",
+    "evaluated_at": "2026-09-10T19:38:56.871673+00:00"
+  },
+  {
+    "opportunity_id": "33fe427d-ab7d-4ef4-9c82-f91e3adb57f0",
+    "evaluated_at": "2026-09-10T19:38:57.985839+00:00"
+  },
+  {
+    "opportunity_id": "91a6b44a-da5d-4ee6-bdd6-257e1d92bf3f",
+    "evaluated_at": "2026-09-10T19:38:58.223134+00:00"
+  },
+  {
+    "opportunity_id": "f1491ca5-83bd-40ec-a10e-16150ef16b6e",
+    "evaluated_at": "2026-09-10T19:38:58.377048+00:00"
+  },
+  {
+    "opportunity_id": "147d8a7d-37da-4d1f-a70f-c5b41d50b9b9",
+    "evaluated_at": "2026-09-10T19:38:58.565653+00:00"
+  },
+  {
+    "opportunity_id": "ea1c3688-d69f-4358-892c-37f19d75120d",
+    "evaluated_at": "2026-09-10T19:39:04.506767+00:00"
+  },
+  {
+    "opportunity_id": "240a33cc-01a9-4ba8-b5c0-2a58cf46489d",
+    "evaluated_at": "2026-09-10T19:39:06.268879+00:00"
+  },
+  {
+    "opportunity_id": "e611bf70-e130-42f6-b864-413b5cb21644",
+    "evaluated_at": "2026-09-10T19:39:06.43886+00:00"
+  },
+  {
+    "opportunity_id": "b9e7eae1-fbd6-47eb-93dc-a528389c0ec0",
+    "evaluated_at": "2026-09-10T19:39:06.596612+00:00"
+  },
+  {
+    "opportunity_id": "d56f0308-fa63-49a4-b772-25182a450e59",
+    "evaluated_at": "2026-09-10T19:39:06.737595+00:00"
+  },
+  {
+    "opportunity_id": "890c0034-31dd-4c7c-b82c-c550f0b68c13",
+    "evaluated_at": "2026-09-10T19:39:06.947271+00:00"
+  },
+  {
+    "opportunity_id": "2ac3b040-dae7-48e3-b4ed-43bfe231ed44",
+    "evaluated_at": "2026-09-10T19:39:07.373033+00:00"
+  },
+  {
+    "opportunity_id": "0f1d5f7c-6656-4961-a81d-bb929bbccc6d",
+    "evaluated_at": "2026-09-10T19:39:07.54812+00:00"
+  },
+  {
+    "opportunity_id": "feec9fe3-0598-4bea-987d-ca6f2b499a88",
+    "evaluated_at": "2026-09-10T19:39:07.709011+00:00"
+  },
+  {
+    "opportunity_id": "cafcdc1d-2b49-47aa-a7ab-798f3770789b",
+    "evaluated_at": "2026-09-10T19:39:07.85959+00:00"
+  },
+  {
+    "opportunity_id": "a2eae8d7-5187-474e-9c12-2bda9831a1a4",
+    "evaluated_at": "2026-09-10T19:39:09.602266+00:00"
+  },
+  {
+    "opportunity_id": "ad9a3c10-eed4-43f6-a6e6-587046f06090",
+    "evaluated_at": "2026-09-10T19:39:09.751816+00:00"
+  },
+  {
+    "opportunity_id": "1c10dc42-6be2-4514-b620-ab7f8b07bfc2",
+    "evaluated_at": "2026-09-10T19:39:10.498077+00:00"
+  },
+  {
+    "opportunity_id": "ed629530-237b-4a69-9039-f33febc78c4c",
+    "evaluated_at": "2026-09-10T19:39:10.640192+00:00"
+  },
+  {
+    "opportunity_id": "bd6c0463-f65c-4097-a491-fad5a22fe6eb",
+    "evaluated_at": "2026-09-10T19:39:10.808597+00:00"
+  },
+  {
+    "opportunity_id": "c2db0899-7f33-4593-add0-001e48fd9d30",
+    "evaluated_at": "2026-09-10T19:39:11.038619+00:00"
+  },
+  {
+    "opportunity_id": "2d29bcfb-707b-4806-bb68-370d02575bb0",
+    "evaluated_at": "2026-09-10T19:39:11.218894+00:00"
+  },
+  {
+    "opportunity_id": "8208e2a3-2150-4752-a54f-2ba8aa7538d6",
+    "evaluated_at": "2026-09-10T19:39:11.375835+00:00"
+  },
+  {
+    "opportunity_id": "f8155527-fe32-45d5-ab3e-22487427bd8d",
+    "evaluated_at": "2026-09-10T19:39:11.541403+00:00"
+  },
+  {
+    "opportunity_id": "6b07605e-8d81-49d0-9cdf-59d41ad0f72c",
+    "evaluated_at": "2026-09-10T19:39:11.697688+00:00"
+  },
+  {
+    "opportunity_id": "221dd543-f2e1-4682-854a-d1b06a9d548b",
+    "evaluated_at": "2026-09-10T19:39:12.100958+00:00"
+  },
+  {
+    "opportunity_id": "6ddd20be-1837-44e1-8c04-25aea2081979",
+    "evaluated_at": "2026-09-10T19:39:12.261624+00:00"
+  },
+  {
+    "opportunity_id": "76f4fdaf-564c-4795-9305-631aa20f54e2",
+    "evaluated_at": "2026-09-10T19:39:12.419029+00:00"
+  },
+  {
+    "opportunity_id": "7585b967-855a-4bac-b678-4ae35a7af318",
+    "evaluated_at": "2026-09-10T19:39:13.100241+00:00"
+  },
+  {
+    "opportunity_id": "ffe1e83f-e4f9-4118-82c5-ac39c1136ce6",
+    "evaluated_at": "2026-09-10T19:39:13.23909+00:00"
+  },
+  {
+    "opportunity_id": "367d7a82-8eef-4973-88bb-7c97042782e9",
+    "evaluated_at": "2026-09-10T19:39:13.401277+00:00"
+  },
+  {
+    "opportunity_id": "ca15e378-65b7-4cda-bd7f-1b1b12845839",
+    "evaluated_at": "2026-09-10T20:44:03.251235+00:00"
+  },
+  {
+    "opportunity_id": "1db42f56-80b0-47f0-b44c-a30321d43430",
+    "evaluated_at": "2026-09-10T20:44:03.651862+00:00"
+  },
+  {
+    "opportunity_id": "de53bd88-94b4-4c40-aef3-8c521bad1436",
+    "evaluated_at": "2026-09-10T20:44:04.367239+00:00"
+  },
+  {
+    "opportunity_id": "139431e4-259a-4b1b-8e4b-5d28d2b176b1",
+    "evaluated_at": "2026-09-10T19:39:08.102495+00:00"
+  },
+  {
+    "opportunity_id": "41d50aca-c7a8-48a4-a17e-97d599a763bb",
+    "evaluated_at": "2026-09-10T19:39:09.222857+00:00"
+  },
+  {
+    "opportunity_id": "5c6bea68-572b-4576-a65e-2744eb59ee64",
+    "evaluated_at": "2026-09-10T19:39:05.922711+00:00"
+  },
+  {
+    "opportunity_id": "989558f5-0df1-4ceb-aae4-06609bcfd4f5",
+    "evaluated_at": "2026-09-10T19:39:04.666167+00:00"
+  },
+  {
+    "opportunity_id": "a7271d22-b9dd-46d6-8d21-894fc3026c91",
+    "evaluated_at": "2026-09-10T19:39:04.873055+00:00"
+  },
+  {
+    "opportunity_id": "fbc359d0-381c-4d96-8cd6-3eaea653d0dd",
+    "evaluated_at": "2026-09-10T19:39:08.29242+00:00"
+  },
+  {
+    "opportunity_id": "5f5e4d0b-4ebd-4900-9994-daa5d1e66d5b",
+    "evaluated_at": "2026-09-10T19:38:55.517258+00:00"
+  },
+  {
+    "opportunity_id": "09dfa313-762b-40ea-954b-ee58f9aa165c",
+    "evaluated_at": "2026-09-10T19:38:58.729514+00:00"
+  },
+  {
+    "opportunity_id": "6aab97ac-7e25-400b-8afa-527813c5d3e2",
+    "evaluated_at": "2026-09-10T19:38:56.206791+00:00"
+  },
+  {
+    "opportunity_id": "fb66289d-ebb4-4621-b55a-23e1e88bb7a3",
+    "evaluated_at": "2026-09-10T19:38:57.81449+00:00"
+  },
+  {
+    "opportunity_id": "b13d47d9-7fac-491b-b301-facd900d52fb",
+    "evaluated_at": "2026-09-10T19:38:57.081866+00:00"
+  },
+  {
+    "opportunity_id": "b5bda049-0ee5-427a-99db-3f9c3e5dcc18",
+    "evaluated_at": "2026-09-10T19:38:55.711299+00:00"
+  },
+  {
+    "opportunity_id": "fd6819b5-e544-4cfb-810c-5a1054484929",
+    "evaluated_at": "2026-09-10T19:39:06.097907+00:00"
+  },
+  {
+    "opportunity_id": "591089f5-4ba6-4b14-a596-acf73186d5f4",
+    "evaluated_at": "2026-09-10T20:44:05.651171+00:00"
+  },
+  {
+    "opportunity_id": "066da502-65b7-4310-89a0-51473d6f9c46",
+    "evaluated_at": "2026-09-10T20:44:06.243705+00:00"
+  },
+  {
+    "opportunity_id": "73e6eb0d-8a61-4b37-834d-38fa87650606",
+    "evaluated_at": "2026-09-10T20:44:06.676499+00:00"
+  },
+  {
+    "opportunity_id": "ef3112e2-12aa-40e0-8c46-705aba90cbf8",
+    "evaluated_at": "2026-09-10T20:44:07.671321+00:00"
+  },
+  {
+    "opportunity_id": "7540e67b-fd79-44de-a500-c6944ed6d6f6",
+    "evaluated_at": "2026-09-10T20:44:08.361726+00:00"
+  },
+  {
+    "opportunity_id": "3ee9ec7c-6ce1-4ff5-b322-4dcc89c4f47a",
+    "evaluated_at": "2026-09-10T20:44:08.718003+00:00"
+  },
+  {
+    "opportunity_id": "1b835fce-0cf2-48ba-b064-7631f311473d",
+    "evaluated_at": "2026-09-10T20:44:09.04121+00:00"
+  },
+  {
+    "opportunity_id": "cab8275b-324c-4d67-9845-724cdf33c4c4",
+    "evaluated_at": "2026-09-10T20:44:09.477787+00:00"
+  },
+  {
+    "opportunity_id": "138805ab-83ae-4513-90ee-bb6a3ca716e1",
+    "evaluated_at": "2026-09-10T20:44:10.203547+00:00"
+  },
+  {
+    "opportunity_id": "bc155fd0-ab84-4508-914d-e78931594c13",
+    "evaluated_at": "2026-09-10T20:44:10.590685+00:00"
+  },
+  {
+    "opportunity_id": "60293964-deea-483c-a52c-b223e4a2cd14",
+    "evaluated_at": "2026-09-10T20:44:10.991277+00:00"
+  },
+  {
+    "opportunity_id": "870011b9-2223-4d63-9c39-6615b02ad0b0",
+    "evaluated_at": "2026-09-10T20:44:12.798163+00:00"
+  },
+  {
+    "opportunity_id": "d0b100af-b14f-4e26-96a6-67bd911fab66",
+    "evaluated_at": "2026-09-10T20:44:13.712671+00:00"
+  },
+  {
+    "opportunity_id": "2d8de55d-49b9-45d3-be9f-2e5458c3c100",
+    "evaluated_at": "2026-09-10T20:44:14.431729+00:00"
+  },
+  {
+    "opportunity_id": "d78a41c3-800b-443e-b0fe-395e69074901",
+    "evaluated_at": "2026-09-10T20:44:16.844475+00:00"
+  },
+  {
+    "opportunity_id": "33a10be8-4a36-4cbd-b630-6a0c48da473c",
+    "evaluated_at": "2026-09-10T20:44:17.550793+00:00"
+  },
+  {
+    "opportunity_id": "6e6dcfcf-84a4-4dbb-9fe0-5b49e3cbbedb",
+    "evaluated_at": "2026-09-10T20:44:18.435937+00:00"
+  },
+  {
+    "opportunity_id": "77f13b6c-b855-43e9-a7d3-81bb8d0510b1",
+    "evaluated_at": "2026-09-10T20:44:18.79099+00:00"
+  },
+  {
+    "opportunity_id": "8c49ef28-bfa0-4aea-b361-1952755dd2e7",
+    "evaluated_at": "2026-09-10T20:44:23.791225+00:00"
+  },
+  {
+    "opportunity_id": "505662f0-52a2-4c66-a108-8cbb8606e6a2",
+    "evaluated_at": "2026-09-10T20:44:27.847432+00:00"
+  },
+  {
+    "opportunity_id": "d59489e4-2fbf-41e1-b32b-eba8e2fb9e7e",
+    "evaluated_at": "2026-09-10T20:44:30.631828+00:00"
+  },
+  {
+    "opportunity_id": "73e4aad9-ab41-4857-86a0-13ea8631de8f",
+    "evaluated_at": "2026-09-10T20:44:32.883531+00:00"
+  },
+  {
+    "opportunity_id": "ead6cce3-29a2-496d-8728-18ed59b92095",
+    "evaluated_at": "2026-09-10T20:44:33.288477+00:00"
+  },
+  {
+    "opportunity_id": "3bca3f38-1c90-442f-8265-8bc83a15fcc4",
+    "evaluated_at": "2026-09-10T20:44:33.510704+00:00"
+  },
+  {
+    "opportunity_id": "6e9de80b-40de-4d7a-a254-ca9cc695d3e5",
+    "evaluated_at": "2026-09-10T20:44:33.798448+00:00"
+  },
+  {
+    "opportunity_id": "9959d79f-4ada-4608-a16b-60bd07ee81aa",
+    "evaluated_at": "2026-09-10T20:44:34.071064+00:00"
+  },
+  {
+    "opportunity_id": "8fc90c2a-0825-4873-870d-bca3735ce7b3",
+    "evaluated_at": "2026-09-10T20:44:34.310858+00:00"
+  },
+  {
+    "opportunity_id": "da417516-1887-4649-a05c-907e0d4c10c4",
+    "evaluated_at": "2026-09-10T20:44:34.99259+00:00"
+  },
+  {
+    "opportunity_id": "98059069-2f25-4c97-8534-241c9ee6b331",
+    "evaluated_at": "2026-09-10T20:44:35.313063+00:00"
+  },
+  {
+    "opportunity_id": "c990a68a-591c-49db-9703-6d1e87a1b104",
+    "evaluated_at": "2026-09-10T20:44:35.786734+00:00"
+  },
+  {
+    "opportunity_id": "108f69f7-4553-473d-b477-d75125c3cf80",
+    "evaluated_at": "2026-09-10T20:44:36.492805+00:00"
+  },
+  {
+    "opportunity_id": "40357611-3e52-4338-8e03-7627f6cc1adf",
+    "evaluated_at": "2026-09-10T20:44:37.733805+00:00"
+  },
+  {
+    "opportunity_id": "58044714-6a94-4fdd-8879-4d2879688237",
+    "evaluated_at": "2026-09-10T20:44:38.428227+00:00"
+  },
+  {
+    "opportunity_id": "b42f5508-a8c1-4096-8ca3-0f937f89187f",
+    "evaluated_at": "2026-09-10T20:44:40.298048+00:00"
+  },
+  {
+    "opportunity_id": "5453c751-1df0-48b5-bd34-ec7ee953c475",
+    "evaluated_at": "2026-09-10T20:44:40.586952+00:00"
+  },
+  {
+    "opportunity_id": "e25c7892-aba9-48d1-91f3-f33d7d4bbb66",
+    "evaluated_at": "2026-09-10T20:44:40.738144+00:00"
+  },
+  {
+    "opportunity_id": "509f8df1-f24c-417a-ba43-1e04122e8106",
+    "evaluated_at": "2026-09-10T20:44:41.115848+00:00"
+  },
+  {
+    "opportunity_id": "e4aa9e20-9dd9-4f3b-aab0-be458a8d7529",
+    "evaluated_at": "2026-09-10T20:44:41.481113+00:00"
+  },
+  {
+    "opportunity_id": "e86f4af4-d901-4f00-a292-5f36fd089441",
+    "evaluated_at": "2026-09-10T20:44:41.611503+00:00"
+  },
+  {
+    "opportunity_id": "7d1e2101-a3d2-473b-998f-baed8c99cfb0",
+    "evaluated_at": "2026-09-10T20:44:41.790713+00:00"
+  },
+  {
+    "opportunity_id": "afcedde5-5396-4489-8611-1b1c14acf7fe",
+    "evaluated_at": "2026-09-10T20:44:42.022638+00:00"
+  },
+  {
+    "opportunity_id": "fe188694-823f-470a-a85e-60c3adb22127",
+    "evaluated_at": "2026-09-10T20:44:43.443115+00:00"
+  },
+  {
+    "opportunity_id": "0952ff8f-5709-478d-9f1f-cd1a9b284b1a",
+    "evaluated_at": "2026-09-10T20:44:43.889723+00:00"
+  },
+  {
+    "opportunity_id": "e44075d8-9ece-4347-89e0-7951cd61e075",
+    "evaluated_at": "2026-09-10T20:44:44.049475+00:00"
+  },
+  {
+    "opportunity_id": "5728e040-1028-4254-bffd-5c7d370af617",
+    "evaluated_at": "2026-09-10T20:44:44.215952+00:00"
+  },
+  {
+    "opportunity_id": "3a6a9e4e-de4b-4465-a673-d84227458ce7",
+    "evaluated_at": "2026-09-10T20:44:45.082096+00:00"
+  },
+  {
+    "opportunity_id": "4ec3f00e-a35b-4957-aa50-060e052593d1",
+    "evaluated_at": "2026-09-10T20:44:45.318405+00:00"
+  },
+  {
+    "opportunity_id": "657ed819-0aaf-4d00-8cc9-6b403229c4fb",
+    "evaluated_at": "2026-09-10T20:44:45.506547+00:00"
+  },
+  {
+    "opportunity_id": "86bc739e-b9cf-4a90-801a-ad1c99ddad41",
+    "evaluated_at": "2026-09-10T20:44:46.152666+00:00"
+  },
+  {
+    "opportunity_id": "8e5a1be6-81b0-4d73-864c-bc86b65f266e",
+    "evaluated_at": "2026-09-10T20:44:46.94241+00:00"
+  },
+  {
+    "opportunity_id": "3f15cbf3-58b4-4791-b013-f036c194237f",
+    "evaluated_at": "2026-09-10T20:44:47.273605+00:00"
+  },
+  {
+    "opportunity_id": "eb21b4f0-4e35-41d2-8f63-31d29298485d",
+    "evaluated_at": "2026-09-10T20:44:47.862818+00:00"
+  },
+  {
+    "opportunity_id": "98b2123f-9c96-4819-aec5-02fb9f7bc673",
+    "evaluated_at": "2026-09-10T20:44:48.009372+00:00"
+  },
+  {
+    "opportunity_id": "a412883b-da35-43d2-9bf0-86b2ac9a3a68",
+    "evaluated_at": "2026-09-10T20:44:48.339653+00:00"
+  },
+  {
+    "opportunity_id": "0c10775a-d58b-474a-b167-12f3cb6a7218",
+    "evaluated_at": "2026-09-10T20:44:48.56125+00:00"
+  },
+  {
+    "opportunity_id": "eaba8d98-1684-4e1f-90d7-0a88aab790bf",
+    "evaluated_at": "2026-09-10T20:44:48.732483+00:00"
+  },
+  {
+    "opportunity_id": "da059811-3ef9-4c5a-b4eb-9132f659885b",
+    "evaluated_at": "2026-09-10T20:44:49.0879+00:00"
+  },
+  {
+    "opportunity_id": "a9a47ec3-89d8-42b7-96cd-76e4672cf63b",
+    "evaluated_at": "2026-09-10T20:44:49.269061+00:00"
+  },
+  {
+    "opportunity_id": "fbefdaa8-e5c8-4848-99e2-ee93260aa203",
+    "evaluated_at": "2026-09-10T20:44:50.577314+00:00"
+  },
+  {
+    "opportunity_id": "a84a0a4c-5860-4646-9054-f23aa2aa6ce0",
+    "evaluated_at": "2026-09-10T20:44:51.134471+00:00"
+  },
+  {
+    "opportunity_id": "80c8ea3a-f0d2-4d09-b763-d71dfd43e62f",
+    "evaluated_at": "2026-09-10T20:44:52.479975+00:00"
+  },
+  {
+    "opportunity_id": "556e170d-1204-4ee3-9aae-b784a3f0796e",
+    "evaluated_at": "2026-09-10T20:44:53.565973+00:00"
+  },
+  {
+    "opportunity_id": "73b31b3c-52d0-43b7-a7f1-aca2394dac02",
+    "evaluated_at": "2026-09-10T20:44:54.464023+00:00"
+  },
+  {
+    "opportunity_id": "2f1a4a1a-d184-49df-945a-552c260692fc",
+    "evaluated_at": "2026-09-10T20:44:55.371605+00:00"
+  },
+  {
+    "opportunity_id": "3ede6a0a-95f1-436c-a90a-283acc3ffaab",
+    "evaluated_at": "2026-09-10T20:44:56.555303+00:00"
+  },
+  {
+    "opportunity_id": "0ea7ede5-d52e-4505-add4-528cb6fde492",
+    "evaluated_at": "2026-09-10T20:44:57.882857+00:00"
+  },
+  {
+    "opportunity_id": "99a3f7f2-4ee0-4d26-a357-5b7b1b198701",
+    "evaluated_at": "2026-09-10T20:44:58.015007+00:00"
+  },
+  {
+    "opportunity_id": "cdd1f3b6-dc52-470c-ae77-b31bc9641f49",
+    "evaluated_at": "2026-09-10T20:44:58.255023+00:00"
+  },
+  {
+    "opportunity_id": "76fcd73b-fa2e-4f44-9c3a-744eb9c46b60",
+    "evaluated_at": "2026-09-10T20:44:58.645571+00:00"
+  },
+  {
+    "opportunity_id": "b7d6d79f-5680-4731-8923-b2c96059f433",
+    "evaluated_at": "2026-09-10T20:44:58.824131+00:00"
+  },
+  {
+    "opportunity_id": "62a8d1f8-a9b3-4c88-a79c-09c65ca9e48c",
+    "evaluated_at": "2026-09-10T20:44:58.975543+00:00"
+  },
+  {
+    "opportunity_id": "9359d957-37a9-4b19-a42e-5d48b01d8c53",
+    "evaluated_at": "2026-09-10T20:44:59.174333+00:00"
+  },
+  {
+    "opportunity_id": "0498c0fd-0b7b-4546-808a-048fc065e483",
+    "evaluated_at": "2026-09-10T20:44:59.30996+00:00"
+  },
+  {
+    "opportunity_id": "a995077d-5ec2-4423-90a8-952a8c2c1bdc",
+    "evaluated_at": "2026-09-10T20:44:59.899026+00:00"
+  },
+  {
+    "opportunity_id": "2f6de4c7-3911-4c37-bebc-952b15979dc1",
+    "evaluated_at": "2026-09-10T20:45:00.121144+00:00"
+  },
+  {
+    "opportunity_id": "1fc65b8b-22ed-4c97-88bf-44d6f5cbf76b",
+    "evaluated_at": "2026-09-10T20:45:00.541036+00:00"
+  },
+  {
+    "opportunity_id": "e1134d91-fbf4-426d-b796-fc649407f2f2",
+    "evaluated_at": "2026-09-10T20:45:00.681178+00:00"
+  },
+  {
+    "opportunity_id": "d8ce48fc-879f-48c5-9357-e038e6cfa374",
+    "evaluated_at": "2026-09-10T20:45:01.096063+00:00"
+  },
+  {
+    "opportunity_id": "ebe45f56-7179-4970-8623-b30514764521",
+    "evaluated_at": "2026-09-10T20:45:02.086394+00:00"
+  },
+  {
+    "opportunity_id": "c6378a87-c7fd-49f7-946f-cb90c6bc6001",
+    "evaluated_at": "2026-09-10T20:45:02.279296+00:00"
+  },
+  {
+    "opportunity_id": "d3ee0032-0445-461e-b4ca-2863c0a876de",
+    "evaluated_at": "2026-09-10T20:45:02.719605+00:00"
+  },
+  {
+    "opportunity_id": "37a6b3c6-0799-49f1-9343-a294cc66bf09",
+    "evaluated_at": "2026-09-10T20:45:03.045528+00:00"
+  },
+  {
+    "opportunity_id": "17e2144f-e04b-4caa-bb75-286046f4e765",
+    "evaluated_at": "2026-09-10T20:45:03.193591+00:00"
+  },
+  {
+    "opportunity_id": "1774c54f-0d70-49c8-a854-05a11d1ce59e",
+    "evaluated_at": "2026-09-10T20:45:03.335142+00:00"
+  },
+  {
+    "opportunity_id": "913f78cb-ed0c-4255-9d19-f848ec652cf0",
+    "evaluated_at": "2026-09-10T20:45:03.522939+00:00"
+  },
+  {
+    "opportunity_id": "791ec586-4123-4e38-91a6-617e1baac8ff",
+    "evaluated_at": "2026-09-10T20:45:03.703189+00:00"
+  },
+  {
+    "opportunity_id": "fdf35bb5-9aea-45be-9de4-13e8d93854f3",
+    "evaluated_at": "2026-09-10T20:45:03.923657+00:00"
+  },
+  {
+    "opportunity_id": "b5ef2eb7-2266-4402-80ad-47592676eeef",
+    "evaluated_at": "2026-09-10T20:45:04.196096+00:00"
+  },
+  {
+    "opportunity_id": "15d50317-2906-498c-8ab9-393bf12d83d9",
+    "evaluated_at": "2026-09-10T20:45:04.34222+00:00"
+  },
+  {
+    "opportunity_id": "0da1f9d0-e0a7-40b7-a1bd-51c167dcaed0",
+    "evaluated_at": "2026-09-10T20:45:04.482097+00:00"
+  },
+  {
+    "opportunity_id": "4fca8b9e-bf53-4947-ae08-1f5c5c2a4ce5",
+    "evaluated_at": "2026-09-10T20:45:04.623316+00:00"
+  },
+  {
+    "opportunity_id": "13cb024d-1aa5-43ac-8f60-b3375edc7f99",
+    "evaluated_at": "2026-09-10T20:45:04.772919+00:00"
+  },
+  {
+    "opportunity_id": "dc28a410-036b-410c-9b8b-c42ce5ad54c5",
+    "evaluated_at": "2026-09-10T20:45:05.184953+00:00"
+  },
+  {
+    "opportunity_id": "fdbfab3f-84c1-4e5d-a245-b7c37baec7e1",
+    "evaluated_at": "2026-09-10T20:45:05.41351+00:00"
+  },
+  {
+    "opportunity_id": "41e363e1-5e80-4613-907c-1da7bdff41a8",
+    "evaluated_at": "2026-09-10T20:45:05.537494+00:00"
+  },
+  {
+    "opportunity_id": "b291b9bd-2baf-4b3f-a2f0-b40947380c16",
+    "evaluated_at": "2026-09-10T20:45:05.685148+00:00"
+  },
+  {
+    "opportunity_id": "2f850f5d-74e0-414b-aab9-fbb79e0a3082",
+    "evaluated_at": "2026-09-10T20:45:05.831957+00:00"
+  },
+  {
+    "opportunity_id": "5700fbea-a6de-40e6-8e9d-244455904933",
+    "evaluated_at": "2026-09-10T20:45:05.976903+00:00"
+  },
+  {
+    "opportunity_id": "573c4389-354b-4759-a9d5-ffea89cfda86",
+    "evaluated_at": "2026-09-10T20:45:06.236039+00:00"
+  },
+  {
+    "opportunity_id": "8e819909-0ea4-459d-9a73-84924db199f7",
+    "evaluated_at": "2026-09-10T20:45:06.433123+00:00"
+  },
+  {
+    "opportunity_id": "56f76248-8b9e-45a4-8a74-b857ffe0412e",
+    "evaluated_at": "2026-09-10T20:45:06.604757+00:00"
+  },
+  {
+    "opportunity_id": "621627bb-ef9e-4eb0-bee1-087941979ac1",
+    "evaluated_at": "2026-09-10T20:45:06.812021+00:00"
+  },
+  {
+    "opportunity_id": "6f486740-9705-4969-8603-7b51eb5c9a2b",
+    "evaluated_at": "2026-09-10T20:45:06.942137+00:00"
+  },
+  {
+    "opportunity_id": "8311030b-d13d-4f5f-8275-c305eee6253a",
+    "evaluated_at": "2026-09-10T20:45:07.865491+00:00"
+  },
+  {
+    "opportunity_id": "5d452008-5020-461b-b70d-951ac02a9d05",
+    "evaluated_at": "2026-09-10T20:45:08.358174+00:00"
+  },
+  {
+    "opportunity_id": "3843b528-fda2-4019-adaf-1ccc6a41b642",
+    "evaluated_at": "2026-09-10T20:45:09.303622+00:00"
+  },
+  {
+    "opportunity_id": "4bdd87fe-c8ec-4107-8bfd-e4b3e26c8153",
+    "evaluated_at": "2026-09-10T20:45:09.772436+00:00"
+  },
+  {
+    "opportunity_id": "52deeeda-9f7d-4d78-a340-114c110d1d93",
+    "evaluated_at": "2026-09-10T20:45:10.068069+00:00"
+  },
+  {
+    "opportunity_id": "3f9dcf63-e015-4444-834e-44da13f082c1",
+    "evaluated_at": "2026-09-10T20:45:10.248187+00:00"
+  },
+  {
+    "opportunity_id": "4fe5f23a-d5e7-42f2-90b8-cdabd46fad27",
+    "evaluated_at": "2026-09-10T20:45:10.444053+00:00"
+  },
+  {
+    "opportunity_id": "433010b4-9849-485f-8508-6629e4622490",
+    "evaluated_at": "2026-09-10T20:45:10.719973+00:00"
+  },
+  {
+    "opportunity_id": "3e89b7fd-19ba-4d29-8e58-d356e79e2b3f",
+    "evaluated_at": "2026-09-10T20:45:10.853934+00:00"
+  },
+  {
+    "opportunity_id": "15c58fbb-f874-43d6-bde1-85a86c8caecf",
+    "evaluated_at": "2026-09-10T20:45:11.023389+00:00"
+  },
+  {
+    "opportunity_id": "e0e14b92-3a1e-4533-8b74-1c55f6e4afb6",
+    "evaluated_at": "2026-09-10T20:45:11.185933+00:00"
+  },
+  {
+    "opportunity_id": "f5db8121-9dde-44ad-8c2e-2bf783e67f95",
+    "evaluated_at": "2026-09-10T20:45:11.733398+00:00"
+  },
+  {
+    "opportunity_id": "7325d7a3-41ae-4fad-aacf-fc5a37f66f36",
+    "evaluated_at": "2026-09-10T20:45:11.908344+00:00"
+  },
+  {
+    "opportunity_id": "8e7185cb-ff50-42c6-9395-8e5a3186543a",
+    "evaluated_at": "2026-09-10T20:45:12.268904+00:00"
+  },
+  {
+    "opportunity_id": "7e7a1f5b-76d3-4c40-bc7e-ef6dd5c3820f",
+    "evaluated_at": "2026-09-10T20:45:12.554058+00:00"
+  },
+  {
+    "opportunity_id": "8f38c7bc-08b8-436d-88a8-cd7a96c31bac",
+    "evaluated_at": "2026-09-10T20:45:13.162803+00:00"
+  },
+  {
+    "opportunity_id": "ae10dec7-b533-4b2d-a07c-c53cb4789de2",
+    "evaluated_at": "2026-09-10T20:45:13.351091+00:00"
+  },
+  {
+    "opportunity_id": "2fa2758b-86a7-4269-95c9-c61e385ef68e",
+    "evaluated_at": "2026-09-10T20:45:13.649934+00:00"
+  },
+  {
+    "opportunity_id": "1fdbc97a-fc20-470e-9223-14dfaa192d52",
+    "evaluated_at": "2026-09-10T20:45:14.888575+00:00"
+  },
+  {
+    "opportunity_id": "9a02e9d8-27ea-46b8-9d9d-8d7308e7e081",
+    "evaluated_at": "2026-09-10T20:45:15.598587+00:00"
+  },
+  {
+    "opportunity_id": "8266603a-2969-4bce-a600-2d828044e091",
+    "evaluated_at": "2026-09-10T20:45:15.864528+00:00"
+  },
+  {
+    "opportunity_id": "42135434-edb1-444a-8f99-c7896941a035",
+    "evaluated_at": "2026-09-10T20:45:16.021442+00:00"
+  },
+  {
+    "opportunity_id": "40349e09-0262-4587-9490-dbda1451bfc5",
+    "evaluated_at": "2026-09-10T20:45:16.392015+00:00"
+  },
+  {
+    "opportunity_id": "86564b8e-e20e-4bc8-b352-282ce7a8154d",
+    "evaluated_at": "2026-09-10T20:45:16.54831+00:00"
+  },
+  {
+    "opportunity_id": "cdfe715f-e4c0-41b1-9859-aa7b17c0f605",
+    "evaluated_at": "2026-09-10T20:45:16.71108+00:00"
+  },
+  {
+    "opportunity_id": "5d2e76c3-653d-40d7-b5d2-509972551312",
+    "evaluated_at": "2026-09-10T20:45:16.883463+00:00"
+  },
+  {
+    "opportunity_id": "ec5ee881-44de-41cf-9f1b-4a2b0d2607e8",
+    "evaluated_at": "2026-09-10T20:45:17.023703+00:00"
+  },
+  {
+    "opportunity_id": "d226cd23-abe5-4532-8e6f-ac6c73513507",
+    "evaluated_at": "2026-09-10T20:45:17.182126+00:00"
+  },
+  {
+    "opportunity_id": "0534876c-892a-4ac9-8f37-75430772238f",
+    "evaluated_at": "2026-09-10T20:45:17.920569+00:00"
+  },
+  {
+    "opportunity_id": "acae592b-c39a-4b53-aa6e-acafb69628a0",
+    "evaluated_at": "2026-09-10T20:45:18.102917+00:00"
+  },
+  {
+    "opportunity_id": "1f141f32-3560-42c1-b93f-270f2e01938f",
+    "evaluated_at": "2026-09-10T20:45:18.27186+00:00"
+  },
+  {
+    "opportunity_id": "67897743-be51-4d8d-a235-cad3738ada34",
+    "evaluated_at": "2026-09-10T20:45:18.422047+00:00"
+  },
+  {
+    "opportunity_id": "cf52066d-359c-4ddc-af1b-df37e922790d",
+    "evaluated_at": "2026-09-10T20:45:18.551753+00:00"
+  },
+  {
+    "opportunity_id": "ec1da683-2efe-4a5c-bd7f-142d6deffbab",
+    "evaluated_at": "2026-09-10T20:45:18.702825+00:00"
+  },
+  {
+    "opportunity_id": "4cac551d-035e-4ec1-ac7f-bf94191a7cc5",
+    "evaluated_at": "2026-09-10T20:45:18.886057+00:00"
+  },
+  {
+    "opportunity_id": "d0bac672-af08-4e98-a291-39ac74e1ee4e",
+    "evaluated_at": "2026-09-10T20:45:19.011912+00:00"
+  },
+  {
+    "opportunity_id": "a7dc1164-d3bb-4ca2-a25e-e3eb823bb6bb",
+    "evaluated_at": "2026-09-10T20:45:19.183338+00:00"
+  },
+  {
+    "opportunity_id": "28d72911-b6d2-4d9f-962b-83f3bb99cd84",
+    "evaluated_at": "2026-09-10T20:45:19.719573+00:00"
+  },
+  {
+    "opportunity_id": "def4765d-b992-417d-9eeb-6d028cd39e8f",
+    "evaluated_at": "2026-09-10T20:45:19.922404+00:00"
+  },
+  {
+    "opportunity_id": "64cbd6dd-e1e7-4a22-8abe-e15f4efe1597",
+    "evaluated_at": "2026-09-10T20:45:20.223913+00:00"
+  },
+  {
+    "opportunity_id": "961d7905-c56e-4460-ad2a-890254e80d27",
+    "evaluated_at": "2026-09-10T20:45:20.503035+00:00"
+  },
+  {
+    "opportunity_id": "395f35f2-d4ac-46fc-8540-acbb14e734c8",
+    "evaluated_at": "2026-09-10T20:45:20.66314+00:00"
+  },
+  {
+    "opportunity_id": "a390e888-9485-4527-a851-e2d431728eae",
+    "evaluated_at": "2026-09-10T20:45:20.80144+00:00"
+  },
+  {
+    "opportunity_id": "2117e142-0790-442f-af18-3972b19cac4e",
+    "evaluated_at": "2026-09-10T20:45:21.061145+00:00"
+  },
+  {
+    "opportunity_id": "ec3d8761-8ba4-4053-90a8-edeb34e22421",
+    "evaluated_at": "2026-09-10T20:45:21.2421+00:00"
+  },
+  {
+    "opportunity_id": "bca78064-72f1-4d85-bcf0-569604afc6bd",
+    "evaluated_at": "2026-09-10T20:45:21.484296+00:00"
+  },
+  {
+    "opportunity_id": "abdd62ac-ab36-4cfb-842f-5a0b6cc793e0",
+    "evaluated_at": "2026-09-10T20:45:21.801338+00:00"
+  },
+  {
+    "opportunity_id": "ff14f8a9-f834-46b4-ba2a-114e7b156cfd",
+    "evaluated_at": "2026-09-10T20:45:22.199794+00:00"
+  },
+  {
+    "opportunity_id": "46b35c91-2594-4957-b381-561ba663667e",
+    "evaluated_at": "2026-09-10T20:45:22.377843+00:00"
+  },
+  {
+    "opportunity_id": "8b59e3fc-13a5-4863-862a-8766a15bbe1d",
+    "evaluated_at": "2026-09-10T20:45:22.51546+00:00"
+  },
+  {
+    "opportunity_id": "3643d4e8-027b-4d7f-95b4-a2c59998a60e",
+    "evaluated_at": "2026-09-10T20:45:22.921441+00:00"
+  },
+  {
+    "opportunity_id": "6d3dfd34-e87a-431c-a0ba-473aca317d3a",
+    "evaluated_at": "2026-09-10T20:45:23.388972+00:00"
+  },
+  {
+    "opportunity_id": "25e5dd6f-8b13-478c-976a-9ce7db7e9250",
+    "evaluated_at": "2026-09-10T20:45:23.582902+00:00"
+  },
+  {
+    "opportunity_id": "f70a86cf-948e-49ba-89fb-b593684ed5f7",
+    "evaluated_at": "2026-09-10T20:45:23.735467+00:00"
+  },
+  {
+    "opportunity_id": "0a7c9e19-a33d-491c-95e6-f0cc408a028d",
+    "evaluated_at": "2026-09-10T20:45:24.055846+00:00"
+  },
+  {
+    "opportunity_id": "8685beb5-9c79-4eaa-93e2-1786fb150fbc",
+    "evaluated_at": "2026-09-10T20:45:24.214716+00:00"
+  },
+  {
+    "opportunity_id": "aa4dc824-3520-40dc-a08b-03ca1391024e",
+    "evaluated_at": "2026-09-10T20:45:24.360404+00:00"
+  },
+  {
+    "opportunity_id": "fb9bcf56-609e-4fe8-80a2-c90282b680ba",
+    "evaluated_at": "2026-09-10T20:45:27.20991+00:00"
+  },
+  {
+    "opportunity_id": "bc8a0626-bec6-4e7b-9609-8a080c6e160f",
+    "evaluated_at": "2026-09-10T20:45:27.92989+00:00"
+  },
+  {
+    "opportunity_id": "37a389ab-2eac-49c6-8b03-0760fc7e8e57",
+    "evaluated_at": "2026-09-10T20:45:28.085108+00:00"
+  },
+  {
+    "opportunity_id": "53c38fb7-8bc2-4a59-97cb-b49677e975aa",
+    "evaluated_at": "2026-09-10T20:45:28.246924+00:00"
+  },
+  {
+    "opportunity_id": "2324f80e-cfe8-43e5-877c-15182779766e",
+    "evaluated_at": "2026-09-10T20:45:28.420047+00:00"
+  },
+  {
+    "opportunity_id": "2bc39907-4464-45e3-ae63-43cc9784aba5",
+    "evaluated_at": "2026-09-10T20:45:28.655213+00:00"
+  },
+  {
+    "opportunity_id": "40dba3ba-8a29-4486-a8fa-91f70049e745",
+    "evaluated_at": "2026-09-10T20:45:28.898355+00:00"
+  },
+  {
+    "opportunity_id": "6ac9bdbf-de3e-4e15-a607-35e9cafe9994",
+    "evaluated_at": "2026-09-10T20:45:29.135332+00:00"
+  },
+  {
+    "opportunity_id": "c4d557ae-36b2-485c-9ef8-148bc739d91f",
+    "evaluated_at": "2026-09-10T20:45:29.272865+00:00"
+  },
+  {
+    "opportunity_id": "05f59d0d-7d1a-46d7-bcec-6dbc71a38410",
+    "evaluated_at": "2026-09-10T20:45:29.488495+00:00"
+  },
+  {
+    "opportunity_id": "3c6b7f98-c3ac-42ec-b2b4-3808e2185a41",
+    "evaluated_at": "2026-09-10T20:45:29.632009+00:00"
+  },
+  {
+    "opportunity_id": "24c3ba4f-1890-4200-be29-bc48878a731a",
+    "evaluated_at": "2026-09-10T20:45:29.771772+00:00"
+  },
+  {
+    "opportunity_id": "41531691-67fc-4847-9b52-63549793f82e",
+    "evaluated_at": "2026-09-10T20:45:29.930415+00:00"
+  },
+  {
+    "opportunity_id": "5e3ae0b6-fa82-493b-9a38-8cf2f4ebc5a2",
+    "evaluated_at": "2026-09-10T20:45:30.079517+00:00"
+  },
+  {
+    "opportunity_id": "fa9aac6d-3d26-4900-84b5-976b28931a63",
+    "evaluated_at": "2026-09-10T20:45:30.504528+00:00"
+  },
+  {
+    "opportunity_id": "8b776a4a-201d-4b93-9448-ac6d8fcbd871",
+    "evaluated_at": "2026-09-10T20:45:30.732954+00:00"
+  },
+  {
+    "opportunity_id": "933072f9-c382-434b-bc54-62326169d8f4",
+    "evaluated_at": "2026-09-10T20:45:30.912491+00:00"
+  },
+  {
+    "opportunity_id": "8790fabb-f73c-4191-bff2-5ce720e105ac",
+    "evaluated_at": "2026-09-10T20:45:31.215955+00:00"
+  },
+  {
+    "opportunity_id": "cbde3c1c-ea40-427d-ae95-ec1948f6933d",
+    "evaluated_at": "2026-09-10T20:45:31.389221+00:00"
+  },
+  {
+    "opportunity_id": "8d069f42-4284-4e77-b8d6-01edf808430d",
+    "evaluated_at": "2026-09-10T20:45:32.118575+00:00"
+  },
+  {
+    "opportunity_id": "6059478a-bd1f-4826-9104-8c4ec5e3a6d5",
+    "evaluated_at": "2026-09-10T20:45:35.059808+00:00"
+  },
+  {
+    "opportunity_id": "311e119f-4c17-44aa-bad8-a5808bff6bec",
+    "evaluated_at": "2026-09-10T20:45:35.519157+00:00"
+  },
+  {
+    "opportunity_id": "6b04d800-5fc0-40cb-bfeb-769d2e406d63",
+    "evaluated_at": "2026-09-10T20:45:36.681834+00:00"
+  },
+  {
+    "opportunity_id": "4152e5b4-25ec-4166-b757-cf8872f79f0d",
+    "evaluated_at": "2026-09-10T20:45:37.113753+00:00"
+  },
+  {
+    "opportunity_id": "2b70c778-7f80-4ee4-b163-41f63b6a77b9",
+    "evaluated_at": "2026-09-10T20:45:37.257396+00:00"
+  },
+  {
+    "opportunity_id": "40d5544d-0e78-4d81-abf6-54d8bba33549",
+    "evaluated_at": "2026-09-10T20:45:37.622876+00:00"
+  },
+  {
+    "opportunity_id": "c0164c3e-6f4c-408e-aabe-132fbfc6408b",
+    "evaluated_at": "2026-09-10T20:45:37.785496+00:00"
+  },
+  {
+    "opportunity_id": "ad88d973-d80a-4ecc-8036-fd520730ea71",
+    "evaluated_at": "2026-09-10T20:45:38.189868+00:00"
+  },
+  {
+    "opportunity_id": "ac3c7b5d-ba25-49c7-8835-c366fdbe2c65",
+    "evaluated_at": "2026-09-10T20:45:38.334683+00:00"
+  },
+  {
+    "opportunity_id": "9668d93f-6fe7-4ba8-a508-ac826b38fe9c",
+    "evaluated_at": "2026-09-10T20:45:38.51194+00:00"
+  },
+  {
+    "opportunity_id": "b9414844-469b-4b98-9677-f667ede407a6",
+    "evaluated_at": "2026-09-10T20:45:38.662598+00:00"
+  },
+  {
+    "opportunity_id": "33f2f9b2-c034-43b2-8bc5-fa978a5df79c",
+    "evaluated_at": "2026-09-10T20:45:38.809729+00:00"
+  },
+  {
+    "opportunity_id": "7cb16ab6-445a-4c81-a2a8-3310a90f48ff",
+    "evaluated_at": "2026-09-10T20:45:38.975566+00:00"
+  },
+  {
+    "opportunity_id": "4424a093-a416-444e-923f-865dd48de96a",
+    "evaluated_at": "2026-09-10T20:45:39.373516+00:00"
+  },
+  {
+    "opportunity_id": "7a8ef78d-f9b8-4b1b-b095-9ea6c8b9e933",
+    "evaluated_at": "2026-09-10T20:45:39.524924+00:00"
+  },
+  {
+    "opportunity_id": "16d0d0ec-328d-47c0-8066-a41913a669f5",
+    "evaluated_at": "2026-09-10T20:45:39.680554+00:00"
+  },
+  {
+    "opportunity_id": "f9c4294f-9d96-4419-a6a1-f537cc1e5bad",
+    "evaluated_at": "2026-09-10T20:45:39.829161+00:00"
+  },
+  {
+    "opportunity_id": "eadea24e-ffc0-488a-a2dc-c0d6dbe19396",
+    "evaluated_at": "2026-09-10T20:45:40.01006+00:00"
+  },
+  {
+    "opportunity_id": "2a550a6f-7cd9-462a-bb58-8b63390dd9c5",
+    "evaluated_at": "2026-09-10T20:45:40.133614+00:00"
+  },
+  {
+    "opportunity_id": "6b689896-e83c-417e-b938-3859a915e0a1",
+    "evaluated_at": "2026-09-10T20:45:40.321399+00:00"
+  },
+  {
+    "opportunity_id": "3b1ed33f-7b0d-4050-998c-80fa125e571f",
+    "evaluated_at": "2026-09-10T20:45:40.453554+00:00"
+  },
+  {
+    "opportunity_id": "2c28becc-8cee-4f7b-ace8-c1e6792e7ba2",
+    "evaluated_at": "2026-09-10T20:45:40.576034+00:00"
+  },
+  {
+    "opportunity_id": "e9568e70-1ac8-4dc0-ac8b-dd55d47d97c0",
+    "evaluated_at": "2026-09-10T20:45:40.715273+00:00"
+  },
+  {
+    "opportunity_id": "9daefc5b-c0c2-4a90-b1bb-d4184c033876",
+    "evaluated_at": "2026-09-10T20:45:40.862851+00:00"
+  },
+  {
+    "opportunity_id": "d6319f50-f32a-46d0-aab4-8dd29a0c4052",
+    "evaluated_at": "2026-09-10T20:45:41.075399+00:00"
+  },
+  {
+    "opportunity_id": "4d036854-22d8-4494-beb1-2d629d796011",
+    "evaluated_at": "2026-09-10T20:45:42.647017+00:00"
+  },
+  {
+    "opportunity_id": "86abf0d8-cef3-4d72-b328-4a276f7883be",
+    "evaluated_at": "2026-09-10T20:45:42.792768+00:00"
+  },
+  {
+    "opportunity_id": "06f81692-df03-460e-9f69-b2a65af29898",
+    "evaluated_at": "2026-09-10T20:45:44.913958+00:00"
+  },
+  {
+    "opportunity_id": "2596dc2b-ead0-461a-8e91-e0916cf481e7",
+    "evaluated_at": "2026-09-10T20:45:45.141698+00:00"
+  },
+  {
+    "opportunity_id": "edc5bfeb-6e29-45be-b110-9ca5e0fc7436",
+    "evaluated_at": "2026-09-10T20:45:45.27874+00:00"
+  },
+  {
+    "opportunity_id": "2f9e67ce-6cf2-4690-83a6-5b05c37d0a15",
+    "evaluated_at": "2026-09-10T20:45:45.414576+00:00"
+  },
+  {
+    "opportunity_id": "3f326281-bc22-4a1f-a84f-a080d75e198d",
+    "evaluated_at": "2026-09-10T20:45:45.552982+00:00"
+  },
+  {
+    "opportunity_id": "a13b05ad-4d51-4780-a5f3-6bb25043d373",
+    "evaluated_at": "2026-09-10T20:45:45.711095+00:00"
+  },
+  {
+    "opportunity_id": "23fa8770-e4b9-4bcd-bc4f-d47d30014d5a",
+    "evaluated_at": "2026-09-10T20:45:45.874344+00:00"
+  },
+  {
+    "opportunity_id": "6cf4a138-a211-4d55-bcde-5cba15486d26",
+    "evaluated_at": "2026-09-10T20:45:46.000353+00:00"
+  },
+  {
+    "opportunity_id": "98206798-e355-4b8f-8b7e-01383ceb0cd8",
+    "evaluated_at": "2026-09-10T20:45:46.151506+00:00"
+  },
+  {
+    "opportunity_id": "b313e282-96f8-47a0-b067-058439e5ff53",
+    "evaluated_at": "2026-09-10T20:45:46.553322+00:00"
+  },
+  {
+    "opportunity_id": "d0b8a91a-aadc-4b77-beea-90c6347966d5",
+    "evaluated_at": "2026-09-10T20:45:46.683485+00:00"
+  },
+  {
+    "opportunity_id": "1b18cde7-eee9-4e43-b97e-2ee929c8ed81",
+    "evaluated_at": "2026-09-10T20:45:46.88162+00:00"
+  },
+  {
+    "opportunity_id": "351f9c5b-de97-4f71-bac7-24f601dd8fbc",
+    "evaluated_at": "2026-09-10T20:45:47.282472+00:00"
+  },
+  {
+    "opportunity_id": "5becce0b-15e1-4b73-8cbf-7486417744ac",
+    "evaluated_at": "2026-09-10T20:45:47.411564+00:00"
+  },
+  {
+    "opportunity_id": "bd6d481e-d72d-4047-9d1b-b9c60907cd3c",
+    "evaluated_at": "2026-09-10T20:45:47.559516+00:00"
+  },
+  {
+    "opportunity_id": "7359537d-b694-4061-8d8a-00b8883c9543",
+    "evaluated_at": "2026-09-10T20:45:48.448806+00:00"
+  },
+  {
+    "opportunity_id": "a0805065-0a4f-4c3c-9d73-73094f400ac3",
+    "evaluated_at": "2026-09-10T20:45:48.639748+00:00"
+  },
+  {
+    "opportunity_id": "f1085243-d5b4-41b0-8d86-3ff16a146385",
+    "evaluated_at": "2026-09-10T20:45:48.762385+00:00"
+  },
+  {
+    "opportunity_id": "ce54a10b-77ea-4453-9c30-f03bcbdb6367",
+    "evaluated_at": "2026-09-10T20:45:48.910855+00:00"
+  },
+  {
+    "opportunity_id": "a4904fd8-92e2-4e13-a352-a1cb9da293c3",
+    "evaluated_at": "2026-09-10T20:45:49.05952+00:00"
+  },
+  {
+    "opportunity_id": "26c19630-2221-4f25-b010-6c23a94ef3e6",
+    "evaluated_at": "2026-09-10T20:45:49.197194+00:00"
+  },
+  {
+    "opportunity_id": "88f0008e-6f96-4fe2-af6b-3dd68c70eff3",
+    "evaluated_at": "2026-09-10T20:45:49.440956+00:00"
+  },
+  {
+    "opportunity_id": "ec4033b0-1608-445f-b106-7e9cf2cbc3ff",
+    "evaluated_at": "2026-09-10T20:45:49.612419+00:00"
+  },
+  {
+    "opportunity_id": "36b41648-3229-40be-9061-44723d3202c5",
+    "evaluated_at": "2026-09-10T20:45:49.843273+00:00"
+  },
+  {
+    "opportunity_id": "5aa7ef56-bb4c-4396-9b34-27c901f56c7c",
+    "evaluated_at": "2026-09-10T20:45:49.970772+00:00"
+  },
+  {
+    "opportunity_id": "8ce45e5f-52b2-4c24-914d-ea0457c10392",
+    "evaluated_at": "2026-09-10T20:45:50.127182+00:00"
+  },
+  {
+    "opportunity_id": "66fac0e4-0106-41e6-8f44-1c8f39c6b003",
+    "evaluated_at": "2026-09-10T20:45:50.314701+00:00"
+  },
+  {
+    "opportunity_id": "39c4f985-40a9-4808-8c49-293cad5bf82f",
+    "evaluated_at": "2026-09-10T20:45:52.803574+00:00"
+  },
+  {
+    "opportunity_id": "62196238-26d8-411a-81b9-c5dc7a61d81b",
+    "evaluated_at": "2026-09-10T20:45:56.624338+00:00"
+  },
+  {
+    "opportunity_id": "dff803e7-4bf7-4a75-acd6-c1d58c5140ea",
+    "evaluated_at": "2026-09-10T20:45:57.034133+00:00"
+  },
+  {
+    "opportunity_id": "0f043288-0495-4215-9008-9cd800630df5",
+    "evaluated_at": "2026-09-10T20:45:57.231861+00:00"
+  },
+  {
+    "opportunity_id": "a5ef5c61-1d47-47d0-bfd0-7880f17ac442",
+    "evaluated_at": "2026-09-10T20:45:57.380639+00:00"
+  },
+  {
+    "opportunity_id": "51a53a6b-f616-4ca3-ac0e-9803a975e979",
+    "evaluated_at": "2026-09-10T20:45:57.631808+00:00"
+  },
+  {
+    "opportunity_id": "ef719844-4a4a-4698-a534-60c2bcd38514",
+    "evaluated_at": "2026-09-10T20:45:58.014839+00:00"
+  },
+  {
+    "opportunity_id": "7973aedf-a793-41ed-91fe-84a1f0cc9d24",
+    "evaluated_at": "2026-09-10T20:45:58.530725+00:00"
+  },
+  {
+    "opportunity_id": "c8a29a06-8fe1-4fe8-aac1-cd3664f5fbbc",
+    "evaluated_at": "2026-09-10T20:45:58.667829+00:00"
+  },
+  {
+    "opportunity_id": "24b351db-c31b-485c-ab05-4b81f73b070f",
+    "evaluated_at": "2026-09-10T20:45:59.040867+00:00"
+  },
+  {
+    "opportunity_id": "2bb63c72-ed9f-4c34-b46e-e71f9d8d3b89",
+    "evaluated_at": "2026-09-10T20:45:59.208323+00:00"
+  },
+  {
+    "opportunity_id": "78599433-d807-4c3b-ad12-1bd886fd6501",
+    "evaluated_at": "2026-09-10T20:45:59.410349+00:00"
+  },
+  {
+    "opportunity_id": "484bb158-39ba-45ef-83e8-02ae6077652c",
+    "evaluated_at": "2026-09-10T20:45:59.575797+00:00"
+  },
+  {
+    "opportunity_id": "e37688be-8362-4c38-b92d-d2f24aa205e6",
+    "evaluated_at": "2026-09-10T20:45:59.702717+00:00"
+  },
+  {
+    "opportunity_id": "b4273054-e19f-4251-b23b-f840989bb4b3",
+    "evaluated_at": "2026-09-10T20:45:59.862032+00:00"
+  },
+  {
+    "opportunity_id": "20cd8a84-f46f-42d8-a1d2-fb9a34e82deb",
+    "evaluated_at": "2026-09-10T20:46:00.322711+00:00"
+  },
+  {
+    "opportunity_id": "1b787363-bff4-4de3-a9a7-06c4154846f5",
+    "evaluated_at": "2026-09-10T20:46:00.458672+00:00"
+  },
+  {
+    "opportunity_id": "82e7a6cf-f822-4b4e-8309-4647f887f601",
+    "evaluated_at": "2026-09-10T20:46:00.623147+00:00"
+  },
+  {
+    "opportunity_id": "29b95384-5542-43e3-9c1d-cd38176bad32",
+    "evaluated_at": "2026-09-10T20:46:01.042785+00:00"
+  },
+  {
+    "opportunity_id": "fe090e46-163c-4696-9ba8-010d2e59f316",
+    "evaluated_at": "2026-09-10T20:46:01.230505+00:00"
+  },
+  {
+    "opportunity_id": "5cbffdbe-6fe1-4542-aa46-f3ec4d795305",
+    "evaluated_at": "2026-09-10T20:46:01.464701+00:00"
+  },
+  {
+    "opportunity_id": "1e387961-06ce-4bca-80fd-1b5b28dd6db9",
+    "evaluated_at": "2026-09-10T20:46:01.762648+00:00"
+  },
+  {
+    "opportunity_id": "2fe8d842-05fb-495b-8be4-4e7f4d8e47e5",
+    "evaluated_at": "2026-09-10T20:46:01.95593+00:00"
+  },
+  {
+    "opportunity_id": "97d5a601-3913-4e6a-bc57-4a000761bafd",
+    "evaluated_at": "2026-09-10T20:46:02.462904+00:00"
+  },
+  {
+    "opportunity_id": "2327e20a-f435-4a82-b9b1-e88190815652",
+    "evaluated_at": "2026-09-10T20:46:02.89269+00:00"
+  },
+  {
+    "opportunity_id": "dbbe4a05-b572-452d-a317-792d56a79f3e",
+    "evaluated_at": "2026-09-10T20:46:03.073002+00:00"
+  },
+  {
+    "opportunity_id": "d6a00636-1ad4-4797-990d-019d81127ecf",
+    "evaluated_at": "2026-09-10T20:46:03.442468+00:00"
+  },
+  {
+    "opportunity_id": "7c9b92f6-1995-41ef-b43c-8573d811a48e",
+    "evaluated_at": "2026-09-10T20:46:04.596843+00:00"
+  },
+  {
+    "opportunity_id": "80086478-8cce-4a71-96c8-5738b14ab745",
+    "evaluated_at": "2026-09-10T20:46:04.733151+00:00"
+  },
+  {
+    "opportunity_id": "d11d7a09-df25-479a-9734-74a5deaae086",
+    "evaluated_at": "2026-09-10T20:46:04.913935+00:00"
+  },
+  {
+    "opportunity_id": "633955bb-3bd9-49c8-9a76-0f0f26d7dc51",
+    "evaluated_at": "2026-09-10T20:46:05.068394+00:00"
+  },
+  {
+    "opportunity_id": "5d31ac44-c352-4380-aa20-fd5adbf4967e",
+    "evaluated_at": "2026-09-10T20:46:05.188487+00:00"
+  },
+  {
+    "opportunity_id": "5a9574f5-0fc5-4fb8-b2c3-e82579d7a9ed",
+    "evaluated_at": "2026-09-10T20:46:05.32338+00:00"
+  },
+  {
+    "opportunity_id": "c32a0af6-e903-4f59-9826-75d722e8d0d4",
+    "evaluated_at": "2026-09-10T20:46:05.478705+00:00"
+  },
+  {
+    "opportunity_id": "06d25a2f-1e39-43ff-bb61-1fa8b5281ad3",
+    "evaluated_at": "2026-09-10T20:46:05.731425+00:00"
+  },
+  {
+    "opportunity_id": "3c857571-83d1-42be-af1b-3089385986ed",
+    "evaluated_at": "2026-09-10T20:46:05.841602+00:00"
+  },
+  {
+    "opportunity_id": "e5eb49c3-2a4f-4111-93a3-bd58e560ceca",
+    "evaluated_at": "2026-09-10T20:46:05.982737+00:00"
+  },
+  {
+    "opportunity_id": "cbd72def-eb3e-4c8d-a2b8-30964b15ec92",
+    "evaluated_at": "2026-09-10T20:46:06.656346+00:00"
+  },
+  {
+    "opportunity_id": "29762e09-c272-40e8-b4ff-76d5138f0a8b",
+    "evaluated_at": "2026-09-10T20:46:06.887491+00:00"
+  },
+  {
+    "opportunity_id": "1db83a98-506a-4ee5-8128-fe9c0173b20f",
+    "evaluated_at": "2026-09-10T20:46:07.007868+00:00"
+  },
+  {
+    "opportunity_id": "7eb173e1-5d06-4f28-b0f8-38832a633afd",
+    "evaluated_at": "2026-09-10T20:46:07.176472+00:00"
+  },
+  {
+    "opportunity_id": "b5fbace1-2f9f-4f4b-b84e-05ebb694d693",
+    "evaluated_at": "2026-09-10T20:46:07.336499+00:00"
+  },
+  {
+    "opportunity_id": "a012b206-c3ed-4d51-80f1-9202df205f63",
+    "evaluated_at": "2026-09-10T20:46:07.509185+00:00"
+  },
+  {
+    "opportunity_id": "b49771bc-4d59-48c8-b969-cf9d7b60198a",
+    "evaluated_at": "2026-09-10T20:46:07.677208+00:00"
+  },
+  {
+    "opportunity_id": "93926e38-2af0-42e0-b72e-7e1344bd4822",
+    "evaluated_at": "2026-09-10T20:46:07.909283+00:00"
+  },
+  {
+    "opportunity_id": "f14f41da-ee6f-4409-be27-3dafc3e0c9c8",
+    "evaluated_at": "2026-09-10T20:46:08.061735+00:00"
+  },
+  {
+    "opportunity_id": "06787d96-48e1-4d29-ab4d-8e6411df2d6f",
+    "evaluated_at": "2026-09-10T20:46:08.232384+00:00"
+  },
+  {
+    "opportunity_id": "2cb213cd-d2d6-4a0e-94e0-20b9c67487c4",
+    "evaluated_at": "2026-09-10T20:46:08.443727+00:00"
+  },
+  {
+    "opportunity_id": "21f69c19-44cb-482f-aa63-2a0f01d2ec12",
+    "evaluated_at": "2026-09-10T20:46:09.002869+00:00"
+  },
+  {
+    "opportunity_id": "d892f318-3e78-4d51-8017-06cadb548c96",
+    "evaluated_at": "2026-09-10T20:46:09.939004+00:00"
+  },
+  {
+    "opportunity_id": "f39b40d3-9ad2-491d-88c4-0e32b6860304",
+    "evaluated_at": "2026-09-10T20:46:10.340091+00:00"
+  },
+  {
+    "opportunity_id": "860056fc-c383-4ba0-8d94-5a52511fe6f4",
+    "evaluated_at": "2026-09-10T20:46:10.496481+00:00"
+  },
+  {
+    "opportunity_id": "22a27b2d-fb7c-47c8-90b1-daf84ab21a55",
+    "evaluated_at": "2026-09-10T20:46:06.519166+00:00"
+  },
+  {
+    "opportunity_id": "2f1a2ed1-0a59-4597-a7b3-22c142a57b31",
+    "evaluated_at": "2026-09-10T20:46:03.27539+00:00"
+  },
+  {
+    "opportunity_id": "7160a97b-b55c-4cdf-94fd-15b1cd25437c",
+    "evaluated_at": "2026-09-10T20:46:02.673806+00:00"
+  },
+  {
+    "opportunity_id": "87ac372f-da01-4e90-92af-bccd727f2c50",
+    "evaluated_at": "2026-09-10T20:46:11.311028+00:00"
+  },
+  {
+    "opportunity_id": "9f2f662e-c6a5-41a0-8006-917f64b4d100",
+    "evaluated_at": "2026-09-10T20:46:11.460474+00:00"
+  },
+  {
+    "opportunity_id": "387130b5-ef5b-42f9-9396-b9989653429c",
+    "evaluated_at": "2026-09-10T20:46:11.629183+00:00"
+  },
+  {
+    "opportunity_id": "48d0b9b7-1c09-442a-9e66-497e48d292c7",
+    "evaluated_at": "2026-09-10T20:46:11.79784+00:00"
+  },
+  {
+    "opportunity_id": "876cdb75-1912-402b-ac4c-c9c10e7c4c42",
+    "evaluated_at": "2026-09-10T20:46:11.951324+00:00"
+  },
+  {
+    "opportunity_id": "d3f12bd5-4110-42e1-b349-6272b0cf807e",
+    "evaluated_at": "2026-09-10T20:46:12.162885+00:00"
+  },
+  {
+    "opportunity_id": "6d450275-fe3b-4e59-9ccb-f0fc28c0a860",
+    "evaluated_at": "2026-09-10T20:46:12.911369+00:00"
+  },
+  {
+    "opportunity_id": "0862feef-3e63-4580-b208-91735afdf0ad",
+    "evaluated_at": "2026-09-10T20:46:13.102303+00:00"
+  },
+  {
+    "opportunity_id": "247523ad-a60a-4ec4-8a91-6ae55dc0f50b",
+    "evaluated_at": "2026-09-10T20:46:14.102037+00:00"
+  },
+  {
+    "opportunity_id": "769f4719-5e16-49c6-a239-af86031e3107",
+    "evaluated_at": "2026-09-10T20:46:14.242016+00:00"
+  },
+  {
+    "opportunity_id": "6967c09f-40ca-4908-bd79-5c05a3756653",
+    "evaluated_at": "2026-09-10T20:46:14.612816+00:00"
+  },
+  {
+    "opportunity_id": "d509cb68-f6fe-4aed-a4a5-7c343de067d4",
+    "evaluated_at": "2026-09-10T20:46:15.12316+00:00"
+  },
+  {
+    "opportunity_id": "2bf9f61d-0191-43a5-a125-337defb672fc",
+    "evaluated_at": "2026-09-10T20:46:15.732666+00:00"
+  },
+  {
+    "opportunity_id": "0666dcbc-f580-4107-a9e4-d6c6952f3d38",
+    "evaluated_at": "2026-09-10T20:46:16.090079+00:00"
+  },
+  {
+    "opportunity_id": "16cca0a0-d8ae-4ca2-944e-d33729f503d8",
+    "evaluated_at": "2026-09-10T20:46:16.473821+00:00"
+  },
+  {
+    "opportunity_id": "b6600463-5ede-4a5a-bcaf-3993165c8d49",
+    "evaluated_at": "2026-09-10T20:46:16.651958+00:00"
+  },
+  {
+    "opportunity_id": "538edaa4-1f6f-4c1e-9cc7-3ce93504d00b",
+    "evaluated_at": "2026-09-10T20:46:17.136315+00:00"
+  },
+  {
+    "opportunity_id": "2a95d681-f121-4aac-a623-8cdeda17c5be",
+    "evaluated_at": "2026-09-10T20:46:17.277091+00:00"
+  },
+  {
+    "opportunity_id": "46fd0391-c380-43fd-b0e4-45a999370da7",
+    "evaluated_at": "2026-09-10T20:46:17.495012+00:00"
+  },
+  {
+    "opportunity_id": "1068a506-19fc-4aac-86ed-25b42bde5458",
+    "evaluated_at": "2026-09-10T20:46:17.631914+00:00"
+  },
+  {
+    "opportunity_id": "7f59c1ad-97db-4f32-b1e4-77f1eb2515c9",
+    "evaluated_at": "2026-09-10T20:46:17.906477+00:00"
+  },
+  {
+    "opportunity_id": "383194be-97f3-4cf6-b342-40eda94e071d",
+    "evaluated_at": "2026-09-10T20:46:18.059076+00:00"
+  },
+  {
+    "opportunity_id": "dc5871b5-cb24-4759-bdeb-eda0032793cf",
+    "evaluated_at": "2026-09-10T20:46:18.207946+00:00"
+  },
+  {
+    "opportunity_id": "c05fa0b1-5311-4b0b-a2f6-38e0d441a40f",
+    "evaluated_at": "2026-09-10T20:46:18.351212+00:00"
+  },
+  {
+    "opportunity_id": "9748ee17-5d17-47ce-830b-f3bf3a3322cf",
+    "evaluated_at": "2026-09-10T20:46:18.511509+00:00"
+  },
+  {
+    "opportunity_id": "c98b34e5-3037-4967-8871-3a7cd575f4da",
+    "evaluated_at": "2026-09-10T20:46:18.732222+00:00"
+  },
+  {
+    "opportunity_id": "11f30dfc-7b72-4550-817b-3977e98e9f26",
+    "evaluated_at": "2026-09-10T20:46:18.897111+00:00"
+  },
+  {
+    "opportunity_id": "cf11a2fb-50ac-459d-84f4-ee3df6f377db",
+    "evaluated_at": "2026-09-10T20:46:19.031291+00:00"
+  },
+  {
+    "opportunity_id": "91997d25-47b3-4161-a156-f9d2a39ef1fd",
+    "evaluated_at": "2026-09-10T20:46:19.167584+00:00"
+  },
+  {
+    "opportunity_id": "fbdd15ff-c41d-48d8-a851-8564680f6c9d",
+    "evaluated_at": "2026-09-10T20:46:19.332477+00:00"
+  },
+  {
+    "opportunity_id": "dd2e1fac-bda0-475d-b9c9-170a829dd431",
+    "evaluated_at": "2026-09-10T20:46:19.701782+00:00"
+  },
+  {
+    "opportunity_id": "316a5f83-be01-4425-9486-6455fb23759e",
+    "evaluated_at": "2026-09-10T20:46:19.862703+00:00"
+  },
+  {
+    "opportunity_id": "a2f3e6c0-0aa8-4f4b-9fc5-5cfc0cf728ca",
+    "evaluated_at": "2026-09-10T20:46:19.987458+00:00"
+  },
+  {
+    "opportunity_id": "26019c8d-fad8-4d70-87b7-3685cf1d5fa7",
+    "evaluated_at": "2026-09-10T20:46:20.14177+00:00"
+  },
+  {
+    "opportunity_id": "9aece654-e3e4-4533-b814-6c19012492ce",
+    "evaluated_at": "2026-09-10T20:46:20.841278+00:00"
+  },
+  {
+    "opportunity_id": "a0b449d5-16f5-4638-b37f-92fce721c4aa",
+    "evaluated_at": "2026-09-10T20:46:21.068916+00:00"
+  },
+  {
+    "opportunity_id": "ba2a9b28-ea6f-4aa0-97a0-83502808be67",
+    "evaluated_at": "2026-09-10T20:46:21.392457+00:00"
+  },
+  {
+    "opportunity_id": "f98d0258-4245-479a-9aa3-367673fa8a4c",
+    "evaluated_at": "2026-09-10T20:46:21.563844+00:00"
+  },
+  {
+    "opportunity_id": "1418c161-7ba9-4d17-9e20-aa97adf27f1f",
+    "evaluated_at": "2026-09-10T20:46:21.721051+00:00"
+  },
+  {
+    "opportunity_id": "41cbcaf4-154e-4954-be4d-6f72bd88f003",
+    "evaluated_at": "2026-09-10T20:46:22.379318+00:00"
+  },
+  {
+    "opportunity_id": "70f148dc-d5a6-446f-b804-d203329b405c",
+    "evaluated_at": "2026-09-10T20:46:22.542872+00:00"
+  },
+  {
+    "opportunity_id": "0f24d1be-922f-445d-b686-4cc3a577ab6e",
+    "evaluated_at": "2026-09-10T20:46:24.557462+00:00"
+  },
+  {
+    "opportunity_id": "a2dc5dce-04ec-4bcb-ad70-149e64c0c979",
+    "evaluated_at": "2026-09-10T20:46:25.759261+00:00"
+  },
+  {
+    "opportunity_id": "ff80f9e3-a96b-4365-b49b-7c453fae4c44",
+    "evaluated_at": "2026-09-10T20:46:25.962615+00:00"
+  },
+  {
+    "opportunity_id": "2f65293b-df02-4f8b-a944-3b0477016ccd",
+    "evaluated_at": "2026-09-10T20:46:26.129844+00:00"
+  },
+  {
+    "opportunity_id": "43ab1ba4-1fc7-4c92-9924-ded3f505df05",
+    "evaluated_at": "2026-09-10T20:46:26.294758+00:00"
+  },
+  {
+    "opportunity_id": "385e52cf-afd7-4df9-8b78-056db09b7318",
+    "evaluated_at": "2026-09-10T20:46:26.441575+00:00"
+  },
+  {
+    "opportunity_id": "e6655277-1803-40be-abd6-f5295a558d0d",
+    "evaluated_at": "2026-09-10T20:46:26.602752+00:00"
+  },
+  {
+    "opportunity_id": "c23943ac-4d7c-4814-8e79-381eca71f46f",
+    "evaluated_at": "2026-09-10T20:46:26.874907+00:00"
+  },
+  {
+    "opportunity_id": "94d9e455-ccd4-4801-bbb7-d5082581b79b",
+    "evaluated_at": "2026-09-10T20:46:27.391198+00:00"
+  },
+  {
+    "opportunity_id": "8e9f596e-9195-465e-8d48-9dedc66b94bd",
+    "evaluated_at": "2026-09-10T20:46:27.592242+00:00"
+  },
+  {
+    "opportunity_id": "b9ae36a1-362c-49bd-97f6-39fb4f19fba6",
+    "evaluated_at": "2026-09-10T20:46:21.254305+00:00"
+  },
+  {
+    "opportunity_id": "f890e5ea-aec6-4a84-8794-8fbb85355b31",
+    "evaluated_at": "2026-09-10T20:46:12.353113+00:00"
+  },
+  {
+    "opportunity_id": "ffc00db0-0e34-4887-b661-bcd310e68d83",
+    "evaluated_at": "2026-09-10T20:46:12.492381+00:00"
+  },
+  {
+    "opportunity_id": "df11ea73-d473-4cc8-a507-832895e99acd",
+    "evaluated_at": "2026-09-10T20:46:16.313788+00:00"
+  },
+  {
+    "opportunity_id": "3f05899c-5427-4baa-82f9-19127818f2dc",
+    "evaluated_at": "2026-09-10T20:46:27.213619+00:00"
+  },
+  {
+    "opportunity_id": "531ccd9d-aeed-4774-a1bf-c5d8eac9c28b",
+    "evaluated_at": "2026-09-10T20:46:19.540631+00:00"
+  },
+  {
+    "opportunity_id": "0b0fdf2c-e11c-477a-bbf8-e8303a3be87c",
+    "evaluated_at": "2026-09-10T20:46:41.831724+00:00"
+  },
+  {
+    "opportunity_id": "1fa76b44-5d5a-4f40-b8e8-1781df1132eb",
+    "evaluated_at": "2026-09-10T20:46:43.582528+00:00"
+  },
+  {
+    "opportunity_id": "a0c090fa-1159-49a0-ac41-65b6ca051bc8",
+    "evaluated_at": "2026-09-10T20:46:43.789878+00:00"
+  },
+  {
+    "opportunity_id": "07233f82-27fc-4bed-9dbd-c6922342a0a2",
+    "evaluated_at": "2026-09-10T20:46:43.949953+00:00"
+  },
+  {
+    "opportunity_id": "f3493226-646d-48da-8f27-a35a56b3c987",
+    "evaluated_at": "2026-09-10T20:46:33.353449+00:00"
+  },
+  {
+    "opportunity_id": "1fbb3658-bdec-47bd-8b3a-f3c418d7e74a",
+    "evaluated_at": "2026-09-10T20:46:37.925198+00:00"
+  },
+  {
+    "opportunity_id": "21191561-1b30-4615-bea8-1f8698cfb820",
+    "evaluated_at": "2026-09-10T20:46:37.059251+00:00"
+  },
+  {
+    "opportunity_id": "282956e3-9fe9-423b-bd6f-ccca3d9f675b",
+    "evaluated_at": "2026-09-10T20:46:28.990474+00:00"
+  },
+  {
+    "opportunity_id": "3430eb56-c586-406b-bed7-31b85529755a",
+    "evaluated_at": "2026-09-10T20:46:40.823281+00:00"
+  },
+  {
+    "opportunity_id": "39fbe8f1-707f-4e1b-842a-1c05a26ce54c",
+    "evaluated_at": "2026-09-10T20:46:28.414383+00:00"
+  },
+  {
+    "opportunity_id": "5bed0437-3400-47a6-ae3f-9675334da1d6",
+    "evaluated_at": "2026-09-10T20:46:28.812902+00:00"
+  },
+  {
+    "opportunity_id": "5c5c3b90-312c-47ef-aaea-e39ba062fb70",
+    "evaluated_at": "2026-09-10T20:46:28.642551+00:00"
+  },
+  {
+    "opportunity_id": "c148c656-9884-4568-93a6-9f027f28f52d",
+    "evaluated_at": "2026-09-10T20:46:28.030209+00:00"
+  },
+  {
+    "opportunity_id": "d54005fa-e567-4fb9-b3ee-d801d6016fe9",
+    "evaluated_at": "2026-09-10T20:46:28.222092+00:00"
+  },
+  {
+    "opportunity_id": "924afcb3-bcde-448b-b4ff-82d7e463a161",
+    "evaluated_at": "2026-09-10T20:46:29.157136+00:00"
+  },
+  {
+    "opportunity_id": "a15721b1-9032-4aa8-a954-e6716c25e461",
+    "evaluated_at": "2026-09-10T20:46:29.562559+00:00"
+  },
+  {
+    "opportunity_id": "a1b5fe2f-8430-43c2-b822-df39c849a9e7",
+    "evaluated_at": "2026-09-10T20:46:29.719549+00:00"
+  },
+  {
+    "opportunity_id": "aa979018-d904-4ec4-9e92-20be11f1abb8",
+    "evaluated_at": "2026-09-10T20:46:29.870518+00:00"
+  },
+  {
+    "opportunity_id": "d7f8607e-edef-4cd4-aeec-bf51a87d27b9",
+    "evaluated_at": "2026-09-10T20:46:30.039143+00:00"
+  },
+  {
+    "opportunity_id": "9013dd6d-28f9-429b-a61c-45b411d3b395",
+    "evaluated_at": "2026-09-10T20:46:30.180109+00:00"
+  },
+  {
+    "opportunity_id": "38f5c6be-9d9b-4405-b6e0-2c7f52096d6c",
+    "evaluated_at": "2026-09-10T20:46:30.322535+00:00"
+  },
+  {
+    "opportunity_id": "490a920a-4806-4036-ab6a-d3c80e603414",
+    "evaluated_at": "2026-09-10T20:46:30.461014+00:00"
+  },
+  {
+    "opportunity_id": "47e40dde-8363-468f-93f4-68e749a080d9",
+    "evaluated_at": "2026-09-10T20:46:30.710943+00:00"
+  },
+  {
+    "opportunity_id": "d98f9056-a31f-4a48-b406-2fce9c214dbf",
+    "evaluated_at": "2026-09-10T20:46:30.843314+00:00"
+  },
+  {
+    "opportunity_id": "f0c67c7f-4c44-4995-8b5d-2c6592dbdd87",
+    "evaluated_at": "2026-09-10T20:46:30.99228+00:00"
+  },
+  {
+    "opportunity_id": "b2882d27-df5d-4674-8ef1-cfa5ca0163f2",
+    "evaluated_at": "2026-09-10T20:46:31.443835+00:00"
+  },
+  {
+    "opportunity_id": "d246088e-1b77-4628-9bd8-35375de5fb0e",
+    "evaluated_at": "2026-09-10T20:46:31.592962+00:00"
+  },
+  {
+    "opportunity_id": "05722463-65bc-4b37-ba54-2c13b6e57d04",
+    "evaluated_at": "2026-09-10T20:46:31.811962+00:00"
+  },
+  {
+    "opportunity_id": "f670264d-dddc-4577-80ab-3baf2752c335",
+    "evaluated_at": "2026-09-10T20:46:33.533801+00:00"
+  },
+  {
+    "opportunity_id": "56440675-27f0-4ad2-aa97-f980809aaac4",
+    "evaluated_at": "2026-09-10T20:46:33.805201+00:00"
+  },
+  {
+    "opportunity_id": "118582db-e981-44d5-becc-325d1d52d3b4",
+    "evaluated_at": "2026-09-10T20:46:33.947151+00:00"
+  },
+  {
+    "opportunity_id": "31c1ddbe-6051-4888-83d1-8afecf6767a6",
+    "evaluated_at": "2026-09-10T20:46:34.079828+00:00"
+  },
+  {
+    "opportunity_id": "32b15cbc-c1f2-4c48-a25d-d67efc1b609d",
+    "evaluated_at": "2026-09-10T20:46:34.211816+00:00"
+  },
+  {
+    "opportunity_id": "f2d3a661-9584-45e9-b150-8c4070d0367b",
+    "evaluated_at": "2026-09-10T20:46:34.522984+00:00"
+  },
+  {
+    "opportunity_id": "90561a37-115a-471f-a055-9a67beb615db",
+    "evaluated_at": "2026-09-10T20:46:34.787801+00:00"
+  },
+  {
+    "opportunity_id": "292f463c-5e11-488a-884d-0a5272cb102c",
+    "evaluated_at": "2026-09-10T20:46:35.294706+00:00"
+  },
+  {
+    "opportunity_id": "abd75aae-84fc-4ee6-848e-7b2ef7ae380a",
+    "evaluated_at": "2026-09-10T20:46:35.553011+00:00"
+  },
+  {
+    "opportunity_id": "5af58c7e-d2f3-4b5a-9f39-8d08fc028f24",
+    "evaluated_at": "2026-09-10T20:46:35.904589+00:00"
+  },
+  {
+    "opportunity_id": "276b72ca-a696-49db-9bd4-a2b7125d20a8",
+    "evaluated_at": "2026-09-10T20:46:36.144497+00:00"
+  },
+  {
+    "opportunity_id": "b91255e8-7a28-4c4b-930b-bfa28c5b1cf8",
+    "evaluated_at": "2026-09-10T20:46:36.352143+00:00"
+  },
+  {
+    "opportunity_id": "260c3b8f-d25f-4650-a4b9-770166b74ee0",
+    "evaluated_at": "2026-09-10T20:46:36.552652+00:00"
+  },
+  {
+    "opportunity_id": "557cacb9-95d0-4ea7-adbb-9eba93096ab7",
+    "evaluated_at": "2026-09-10T20:46:36.736829+00:00"
+  },
+  {
+    "opportunity_id": "f2350df1-d792-4551-8f49-1ba1b893f6da",
+    "evaluated_at": "2026-09-10T20:46:37.459805+00:00"
+  },
+  {
+    "opportunity_id": "2cfb5356-1086-4c7c-87f2-eb004e8140ad",
+    "evaluated_at": "2026-09-10T20:46:38.08216+00:00"
+  },
+  {
+    "opportunity_id": "8cd2dbd9-25a2-4141-bdb9-1d1feaf1e792",
+    "evaluated_at": "2026-09-10T20:46:38.266794+00:00"
+  },
+  {
+    "opportunity_id": "bf55222d-19fb-4861-881e-f1b51e2adfc6",
+    "evaluated_at": "2026-09-10T20:46:38.413861+00:00"
+  },
+  {
+    "opportunity_id": "d450f2bd-4d9b-4e97-b099-1b40fd2d47a3",
+    "evaluated_at": "2026-09-10T20:46:38.63275+00:00"
+  },
+  {
+    "opportunity_id": "142ed426-3a4c-4448-8781-2146f69370b0",
+    "evaluated_at": "2026-09-10T20:46:38.837858+00:00"
+  },
+  {
+    "opportunity_id": "28577190-31bc-4eb0-96d6-dbaf7c38c054",
+    "evaluated_at": "2026-09-10T20:46:38.998029+00:00"
+  },
+  {
+    "opportunity_id": "0c7f51eb-dc70-41ec-9d6e-16ca968a01e4",
+    "evaluated_at": "2026-09-10T20:46:39.159666+00:00"
+  },
+  {
+    "opportunity_id": "42d3a005-65a4-40ba-a4e0-b4a59dc82ff9",
+    "evaluated_at": "2026-09-10T20:46:39.363015+00:00"
+  },
+  {
+    "opportunity_id": "128807d6-87d1-4dca-8138-3e17d28a51a6",
+    "evaluated_at": "2026-09-10T20:46:39.557478+00:00"
+  },
+  {
+    "opportunity_id": "30aa9127-5a16-47f9-8a2f-378487de2e8a",
+    "evaluated_at": "2026-09-10T20:46:39.677279+00:00"
+  },
+  {
+    "opportunity_id": "d47ad1b2-f6a6-48de-9bfc-1ae2f4b48bff",
+    "evaluated_at": "2026-09-10T20:46:39.822878+00:00"
+  },
+  {
+    "opportunity_id": "31e5b722-ca42-4539-9a61-6dfbf77ed551",
+    "evaluated_at": "2026-09-10T20:46:39.999792+00:00"
+  },
+  {
+    "opportunity_id": "54b1178a-d049-4c54-85d0-f9a4e25cacf9",
+    "evaluated_at": "2026-09-10T20:46:40.240881+00:00"
+  },
+  {
+    "opportunity_id": "39ce84b5-0461-41d7-a249-02e8e1b96517",
+    "evaluated_at": "2026-09-10T20:46:41.662312+00:00"
+  },
+  {
+    "opportunity_id": "65a8083f-da14-41a7-8c89-558cc1214638",
+    "evaluated_at": "2026-09-10T19:39:10.036053+00:00"
+  },
+  {
+    "opportunity_id": "e041ddec-ab1b-44eb-9f84-b7e35a8a47e4",
+    "evaluated_at": "2026-09-10T19:39:08.748064+00:00"
+  },
+  {
+    "opportunity_id": "6ff0b5d0-a25b-4fe7-8f6c-77413e07d49b",
+    "evaluated_at": "2026-09-10T20:44:04.796819+00:00"
+  },
+  {
+    "opportunity_id": "d861ef6d-fe98-42fa-9e2d-2d2e3abf30aa",
+    "evaluated_at": "2026-09-10T20:44:12.351248+00:00"
+  },
+  {
+    "opportunity_id": "6b027437-e25a-459c-87b3-59a5c0ebb7a9",
+    "evaluated_at": "2026-09-10T20:44:44.812733+00:00"
+  },
+  {
+    "opportunity_id": "d24dc949-52ba-43e0-bd63-15b2638e2d8e",
+    "evaluated_at": "2026-09-10T20:44:50.304644+00:00"
+  },
+  {
+    "opportunity_id": "cbf8a83f-d19b-4470-ba3a-512a9a2b2681",
+    "evaluated_at": "2026-09-10T20:44:59.713404+00:00"
+  },
+  {
+    "opportunity_id": "2c664edb-dc1c-4915-87a1-e39c8086a3dc",
+    "evaluated_at": "2026-09-10T20:45:08.50235+00:00"
+  },
+  {
+    "opportunity_id": "7f094f23-3e4c-4301-9459-c8221ff3742f",
+    "evaluated_at": "2026-09-10T20:45:12.053184+00:00"
+  },
+  {
+    "opportunity_id": "08d93d87-2b13-4e5e-83a5-33d208b7c48e",
+    "evaluated_at": "2026-09-10T20:45:16.166825+00:00"
+  },
+  {
+    "opportunity_id": "249fe9a3-abe7-47e2-98e0-090ab5d64020",
+    "evaluated_at": "2026-09-10T20:45:27.399458+00:00"
+  },
+  {
+    "opportunity_id": "b8c3d576-cd39-4ab5-9dbf-8a6d8879b201",
+    "evaluated_at": "2026-09-10T20:45:30.34951+00:00"
+  },
+  {
+    "opportunity_id": "33293eb7-a79d-4f42-8cb1-25fce29d3562",
+    "evaluated_at": "2026-09-10T20:45:37.480476+00:00"
+  },
+  {
+    "opportunity_id": "3c73b224-2f94-4dc2-8b18-f2eb15e66b2c",
+    "evaluated_at": "2026-09-10T20:45:47.120611+00:00"
+  },
+  {
+    "opportunity_id": "1ce0ef99-a52f-499f-8ea4-024d3d47b274",
+    "evaluated_at": "2026-09-10T20:46:02.280785+00:00"
+  },
+  {
+    "opportunity_id": "2e0e44ba-e028-4a80-8637-6f011c747de3",
+    "evaluated_at": "2026-09-10T20:46:00.823343+00:00"
+  },
+  {
+    "opportunity_id": "867e9518-170b-47cd-ace2-69a5e5497734",
+    "evaluated_at": "2026-09-10T20:46:13.312862+00:00"
+  },
+  {
+    "opportunity_id": "a855ebf5-693d-4870-9a94-05ed0e465723",
+    "evaluated_at": "2026-09-10T20:46:23.31222+00:00"
+  },
+  {
+    "opportunity_id": "0bfcb8e3-20b4-4d8b-ad30-5d7cb04fb006",
+    "evaluated_at": "2026-09-10T20:46:31.184257+00:00"
+  },
+  {
+    "opportunity_id": "dcf2e595-ff0f-4de0-a81c-f0f01ac45c69",
+    "evaluated_at": "2026-09-10T20:46:44.112028+00:00"
+  },
+  {
+    "opportunity_id": "f58735df-64ac-4ad2-8292-aec6be23bc35",
+    "evaluated_at": "2026-09-10T20:46:44.260357+00:00"
+  },
+  {
+    "opportunity_id": "32f6d2a6-deb2-4e82-9677-fd8cf60bc3fc",
+    "evaluated_at": "2026-09-10T20:46:44.493928+00:00"
+  },
+  {
+    "opportunity_id": "43c046b2-f563-4da4-b892-514938d0299a",
+    "evaluated_at": "2026-09-10T20:46:44.681659+00:00"
+  },
+  {
+    "opportunity_id": "40f87d41-523d-4106-a7ae-7e6d724c11c0",
+    "evaluated_at": "2026-09-10T20:46:44.930363+00:00"
+  },
+  {
+    "opportunity_id": "f6f6a60f-1c94-4820-8f26-ec9974b62d3f",
+    "evaluated_at": "2026-09-10T20:46:45.164509+00:00"
+  },
+  {
+    "opportunity_id": "d0e4d945-4dae-41eb-927c-c0271485a0a1",
+    "evaluated_at": "2026-09-10T20:46:45.309761+00:00"
+  },
+  {
+    "opportunity_id": "0f711710-35d3-4d3f-95ef-56057ddeb89e",
+    "evaluated_at": "2026-09-10T20:46:45.520345+00:00"
+  },
+  {
+    "opportunity_id": "d743bad6-add5-4e2c-ac41-147906d09ba1",
+    "evaluated_at": "2026-09-10T20:46:45.683939+00:00"
+  },
+  {
+    "opportunity_id": "df93b3e5-98b7-48ee-80c0-d181ca393a92",
+    "evaluated_at": "2026-09-10T20:46:45.982683+00:00"
+  },
+  {
+    "opportunity_id": "9ecd11eb-bb66-4f87-b813-42e140bd5244",
+    "evaluated_at": "2026-09-10T20:46:46.554743+00:00"
+  },
+  {
+    "opportunity_id": "a88beb27-a025-40cf-a480-4217fc8ae88c",
+    "evaluated_at": "2026-09-10T20:46:46.773311+00:00"
+  },
+  {
+    "opportunity_id": "e02d49bc-7abe-42b7-9b1b-505f0de5cb6c",
+    "evaluated_at": "2026-09-10T20:46:46.942141+00:00"
+  },
+  {
+    "opportunity_id": "c17c8052-e452-42d3-b8a8-330c9f6bfa06",
+    "evaluated_at": "2026-09-10T20:46:47.081087+00:00"
+  },
+  {
+    "opportunity_id": "e1bd2c44-734a-4509-ad38-c9e0487f8fd3",
+    "evaluated_at": "2026-09-10T20:46:47.507384+00:00"
+  },
+  {
+    "opportunity_id": "6d2df9e5-8d3a-4a72-baef-add04801b10c",
+    "evaluated_at": "2026-09-10T20:46:47.652969+00:00"
+  },
+  {
+    "opportunity_id": "d72ec554-0bbe-44d3-854c-5dedfea991f3",
+    "evaluated_at": "2026-09-10T20:46:47.811982+00:00"
+  },
+  {
+    "opportunity_id": "cc11fcb4-8962-481a-b641-cf77cec006b7",
+    "evaluated_at": "2026-09-10T20:46:48.280889+00:00"
+  },
+  {
+    "opportunity_id": "f799f033-a6a3-4221-ac9b-a071afc2f75f",
+    "evaluated_at": "2026-09-10T20:46:48.920569+00:00"
+  },
+  {
+    "opportunity_id": "4e086356-9e92-4ec9-93ec-a99807367f87",
+    "evaluated_at": "2026-09-10T20:46:49.132456+00:00"
+  },
+  {
+    "opportunity_id": "bd32ba92-b1fb-440c-b163-5d3929c57c19",
+    "evaluated_at": "2026-09-10T20:46:49.370739+00:00"
+  },
+  {
+    "opportunity_id": "706717af-ce5b-4248-923e-764f24a04900",
+    "evaluated_at": "2026-09-10T20:46:27.844072+00:00"
+  },
+  {
+    "opportunity_id": "bd0ac421-7e86-4d3d-be64-d275407ec59a",
+    "evaluated_at": "2026-09-10T20:46:09.219852+00:00"
+  },
+  {
+    "opportunity_id": "d95eabdc-51d0-4c38-a3a2-e727f7b64b9c",
+    "evaluated_at": "2026-09-10T19:39:09.451005+00:00"
+  },
+  {
+    "opportunity_id": "9b363763-7d4c-4b2d-9136-bf535410dc88",
+    "evaluated_at": "2026-09-10T20:46:37.648133+00:00"
+  },
+  {
+    "opportunity_id": "1c7eabf1-8fb9-41e2-a2b5-2be213f566f1",
+    "evaluated_at": "2026-09-10T20:46:29.359513+00:00"
+  },
+  {
+    "opportunity_id": "2066d4a5-921f-465c-9017-efbb00cbd801",
+    "evaluated_at": "2026-09-10T20:46:06.284412+00:00"
+  },
+  {
+    "opportunity_id": "20e17dbb-8bf0-4929-a28f-95df6852167c",
+    "evaluated_at": "2026-09-26T16:54:09.874329+00:00"
+  }
+]

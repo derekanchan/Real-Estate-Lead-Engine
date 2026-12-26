@@ -1,0 +1,67 @@
+# Example Market Profile Template for Community Contributors
+# Copy this file to profiles/<your_market>.yaml and set ACTIVE_PROFILE=<your_market> in .env
+
+market: example_market
+name: Example Regional Real Estate Profile
+description: Starter template showing required keys for adding a new country or metro profile.
+currency: USD
+currency_unit: dollars
+postal_code_label: Postal code
+postal_code_pattern: '^[A-Za-z0-9 -]{3,10}$'
+
+property_types:
+  - residential
+  - commercial
+  - industrial
+
+transaction_statuses:
+  - for_sale
+  - for_lease
+  - new_development
+
+locations:
+  cities:
+    - Example City
+  micro_markets:
+    - Downtown Core
+  postal_prefixes:
+    - "100"
+
+keywords:
+  high_intent:
+    - commercial lease
+    - building permit
+    - acquisition
+  property_signals:
+    - sq ft
+    - zoning
+    - cap rate
+  negative_signals:
+    - spam
+    - test entry
+
+required_fields:
+  - id
+  - title
+  - location
+
+optional_signal_fields:
+  - postal_code
+  - property_type
+  - budget_amount
+
+# Weights should sum to 1.00
+scoring_weights:
+  keyword_match: 0.30
+  location_match: 0.20
+  budget_or_value: 0.25
+  market_signal: 0.15
+  data_completeness: 0.10
+
+thresholds:
+  min_budget_amount: 100000
+  high_priority_score: 75.0
+  review_priority_score: 50.0
+
+compliance_fields:
+  - marketing_consent

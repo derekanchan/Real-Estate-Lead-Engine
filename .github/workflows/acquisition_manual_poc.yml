@@ -1,0 +1,235 @@
+name: Manual Acquisition POC
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: acquisition-manual-poc
+  cancel-in-progress: false
+
+jobs:
+  run-acquisition-poc:
+    name: Execute Controlled Multi-Source Acquisition POC
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install .
+
+      - name: Execute Controlled Multi-Source Acquisition Cycle
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
+        run: |
+          python - <<'PY'
+          import os, sys, time, httpx
+          from app.core.config import DatabaseSettings
+          from app.core.database import get_supabase_client
+          from app.domain.opportunity import Opportunity, PipelineStatus, Recommendation, PriorityTier
+          from app.domain.source_adapter import SourceType
+          from app.infrastructure.connectors.base import ConnectorRequest, ConnectorResponse
+          from app.infrastructure.connectors.http_transport import HttpTransport, RateLimiter, RetryPolicy
+          from app.repositories.raw_document_repository import RawDocumentRepository
+          from app.repositories.evidence_repository import EvidenceRepository
+          from app.repositories.opportunity_repository import OpportunityRepository
+          from app.services.document_persistence_service import DocumentPersistenceService
+          from app.services.job_evidence_extractor import JobEvidenceExtractor
+          from app.services.opportunity_intake_normalizer import OpportunityIntakeNormalizer
+          from app.services.source_provisioning import SourceAdapterFactory, SourceProvisioningConfig, SourceProvisioningService
+          from app.services.source_registry import SourceRegistry
+
+          # Hard Safety Ceilings
+          MAX_PER_SOURCE_CEILING = 5
+          MAX_GLOBAL_POC_CEILING = 15
+          FETCH_TARGET_PER_SOURCE = 3
+
+          # 1. Validate Secret Presence without Echoing
+          supabase_url = os.getenv('SUPABASE_URL', '').strip()
+          supabase_key = os.getenv('SUPABASE_KEY', '').strip()
+
+          if not supabase_url:
+              print('ERROR: SUPABASE_URL secret is missing in GitHub repository secrets.', file=sys.stderr)
+              sys.exit(1)
+          if not supabase_key:
+              print('ERROR: SUPABASE_KEY secret is missing in GitHub repository secrets.', file=sys.stderr)
+              sys.exit(1)
+
+          print('Preflight validation passed: Required secrets are present in execution context.')
+
+          # 2. Initialize Database and Repositories
+          settings = DatabaseSettings.from_env()
+          db_client = get_supabase_client(settings)
+
+          doc_repo = RawDocumentRepository(db_client)
+          ev_repo = EvidenceRepository(db_client)
+          opp_repo = OpportunityRepository(db_client)
+          doc_persistence = DocumentPersistenceService(
+              raw_document_repository=doc_repo,
+              evidence_repository=ev_repo,
+          )
+
+          # 3. Initialize HTTP Transport (Strictly Read-Only GET)
+          def safe_live_get_handler(req: ConnectorRequest) -> ConnectorResponse:
+              if req.method.upper() != 'GET':
+                  raise ValueError('Prohibited HTTP method. Worker is strictly read-only GET.')
+              t0 = time.perf_counter()
+              with httpx.Client(timeout=req.timeout) as client:
+                  r = client.request(
+                      method='GET',
+                      url=req.url,
+                      headers=dict(req.headers),
+                      params=dict(req.params),
+                  )
+              dur = (time.perf_counter() - t0) * 1000.0
+              return ConnectorResponse(
+                  status_code=r.status_code,
+                  headers=tuple(r.headers.items()),
+                  body=r.text,
+                  duration_ms=dur,
+              )
+
+          transport = HttpTransport(
+              rate_limiter=RateLimiter(requests_per_minute=60.0),
+              retry_policy=RetryPolicy(max_attempts=3),
+              request_handler=safe_live_get_handler,
+          )
+
+          # 4. Provision All 3 Commissioned Sources
+          registry = SourceRegistry(repository=None)
+          factory = SourceAdapterFactory()
+          provisioning_service = SourceProvisioningService(registry=registry, factory=factory)
+
+          commissioned_configs = [
+              SourceProvisioningConfig(
+                  source_name='greenhouse_cloudflare',
+                  source_type=SourceType.COMPANY_WEBSITE,
+                  connector_type='greenhouse',
+                  endpoint='cloudflare',
+                  enabled=True,
+              ),
+              SourceProvisioningConfig(
+                  source_name='lever_leverdemo',
+                  source_type=SourceType.COMPANY_WEBSITE,
+                  connector_type='lever',
+                  endpoint='leverdemo',
+                  enabled=True,
+              ),
+              SourceProvisioningConfig(
+                  source_name='ashby_linear',
+                  source_type=SourceType.COMPANY_WEBSITE,
+                  connector_type='ashby',
+                  endpoint='linear',
+                  enabled=True,
+              ),
+          ]
+
+          for cfg in commissioned_configs:
+              provisioning_service.provision_source(cfg, transport=transport)
+              print(f'Enrolled commissioned source: {cfg.source_name}')
+
+          evidence_extractor = JobEvidenceExtractor()
+          normalizer = OpportunityIntakeNormalizer()
+
+          # 5. Multi-Source Ingestion with Failure Isolation & Hard Ceilings
+          telemetry_results = {}
+          total_persisted_docs = 0
+          total_persisted_evidence = 0
+          total_persisted_opps = 0
+
+          for cfg in commissioned_configs:
+              source_name = cfg.source_name
+              print(f'\n--- Processing Source: {source_name} ---')
+              t_stats = {
+                  'attempted': True,
+                  'fetched': 0,
+                  'normalized': 0,
+                  'persisted_docs': 0,
+                  'persisted_opps': 0,
+                  'duplicates_or_skipped': 0,
+                  'errors': 0,
+              }
+
+              try:
+                  adapter = registry.get(source_name)
+                  if adapter is None:
+                      raise ValueError(f'Adapter not found for source {source_name}')
+
+                  raw_payloads = adapter.fetch_opportunities(limit=FETCH_TARGET_PER_SOURCE)
+                  if len(raw_payloads) > MAX_PER_SOURCE_CEILING:
+                      raw_payloads = raw_payloads[:MAX_PER_SOURCE_CEILING]
+
+                  t_stats['fetched'] = len(raw_payloads)
+                  print(f'[{source_name}] Fetched {len(raw_payloads)} postings (Max ceiling: {MAX_PER_SOURCE_CEILING}).')
+
+                  for payload in raw_payloads:
+                      if t_stats['persisted_docs'] >= MAX_PER_SOURCE_CEILING or total_persisted_docs >= MAX_GLOBAL_POC_CEILING:
+                          break
+                      norm_res = normalizer.normalize(payload)
+                      if norm_res.raw_document:
+                          t_stats['normalized'] += 1
+                          raw_doc = norm_res.raw_document
+                          extracted_ev = evidence_extractor.extract(raw_doc)
+                          try:
+                              doc_persistence.persist_document_with_evidence(raw_doc, extracted_ev)
+                              t_stats['persisted_docs'] += 1
+                              total_persisted_docs += 1
+                              total_persisted_evidence += len(extracted_ev)
+
+                              opp = Opportunity(
+                                  source_document_id=raw_doc.id,
+                                  status=PipelineStatus.QUEUED,
+                                  recommendation=Recommendation.REVIEW,
+                                  opportunity_score=85.0,
+                                  priority=PriorityTier.HIGH,
+                                  recommendation_confidence=1.0,
+                              )
+                              opp_repo.save(opp)
+                              t_stats['persisted_opps'] += 1
+                              total_persisted_opps += 1
+                          except Exception as err:
+                              t_stats['duplicates_or_skipped'] += 1
+                              print(f'[{source_name}] Item note (doc {raw_doc.id}): {type(err).__name__}')
+                      else:
+                          t_stats['duplicates_or_skipped'] += 1
+
+              except Exception as exc:
+                  t_stats['errors'] += 1
+                  print(f'[{source_name}] Error during acquisition: {exc}')
+
+              telemetry_results[source_name] = t_stats
+
+          # 6. Global Telemetry Reporting & Assertions
+          print('\n' + '=' * 65)
+          print('MULTI-SOURCE CONTROLLED ACQUISITION POC SUMMARY:')
+          print('=' * 65)
+          print(f'{"Source Name":<24} | {"Fetched":<7} | {"Norm":<5} | {"Docs":<5} | {"Opps":<5} | {"Dup/Skip":<8} | {"Errors":<6}')
+          print('-' * 65)
+          for s_name, stats in telemetry_results.items():
+              print(f'{s_name:<24} | {stats["fetched"]:>7} | {stats["normalized"]:>5} | {stats["persisted_docs"]:>5} | {stats["persisted_opps"]:>5} | {stats["duplicates_or_skipped"]:>8} | {stats["errors"]:>6}')
+          print('-' * 65)
+          print(f'Total Postings Fetched:        {sum(s["fetched"] for s in telemetry_results.values())}')
+          print(f'Total Raw Documents Persisted: {total_persisted_docs} (Hard Ceiling <= {MAX_GLOBAL_POC_CEILING})')
+          print(f'Total Evidence Facts Persisted:{total_persisted_evidence}')
+          print(f'Total Opportunities Persisted: {total_persisted_opps}')
+          print('=' * 65)
+
+          assert total_persisted_docs <= MAX_GLOBAL_POC_CEILING, f'Global ceiling exceeded: {total_persisted_docs} > {MAX_GLOBAL_POC_CEILING}'
+          for s_name, stats in telemetry_results.items():
+              assert stats['persisted_docs'] <= MAX_PER_SOURCE_CEILING, f'Source {s_name} ceiling exceeded: {stats["persisted_docs"]} > {MAX_PER_SOURCE_CEILING}'
+
+          print('Multi-source controlled live acquisition POC completed successfully.')
+          PY

@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "real-estate-lead-engine"
+version = "0.1.0"
+description = "Open-core, compliance-first Real Estate Lead Engine for US and India markets."
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi>=0.116,<1.0",
+    "uvicorn[standard]>=0.35,<1.0",
+    "pydantic>=2.11,<3.0",
+    "httpx>=0.28,<1.0",
+    "python-dotenv>=1.1,<2.0",
+    "PyYAML>=6.0,<7.0",
+    "supabase>=2.0,<3.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=9.0,<10.0",
+    "pytest-cov>=6.2,<7.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+exclude = [
+    "n8n*",
+    "assets*",
+    "backend*",
+    "prompts*",
+    "samples*",
+    "database*",
+    "frontend*",
+    "supabase*",
+    "resources*",
+    "workflows*",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["app/tests"]
+pythonpath = ["."]

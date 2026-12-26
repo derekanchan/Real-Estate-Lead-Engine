@@ -1,0 +1,35 @@
+# Environment variables & secrets
+.env
+.env.*
+!.env.example
+credentials*
+*.pem
+
+# Databases & n8n persistent data
+*.sqlite*
+n8n_data/
+
+# Python caches & virtual environments
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# Node.js dependencies
+node_modules/
+
+# Logs & local diagnostic workspaces
+logs/
+*.log
+artifacts/
+scratch/
+*-diagnostic.txt
+
+# OS artifacts
+.DS_Store
+Thumbs.db
