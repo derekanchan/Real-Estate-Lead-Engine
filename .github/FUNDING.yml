@@ -1,7 +1,6 @@
 # GitHub Sponsors & Commercial Licensing Links
-# Replace placeholder handles/URLs before publishing publicly on GitHub.
 
-github: [derekanchan]
+github: [derekanchan] # Remove or comment out until GitHub Sponsors is active
 custom:
-  - "https://flamica.com/commercial-license"
   - "https://flamica.com/contact/"
+  - "https://flamica.com/commercial-license" # Keep only if this page is live
