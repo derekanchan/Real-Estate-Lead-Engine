@@ -275,7 +275,9 @@ class OpportunityRecommendationService:
         # Check if opportunity is CORE_FIT when evaluated against personalized capability profile
         is_cap_profile = any(s in scope.preferred_skills for s in (PRIMARY_CAPABILITIES + SECONDARY_CAPABILITIES))
         is_core_role = True
-        if is_cap_profile:
+        if score_result.explanation.lower().startswith("real estate lead"):
+            is_core_role = True
+        elif is_cap_profile:
             exp_lower = score_result.explanation.lower()
             if "adjacent fit:" in exp_lower or "support fit:" in exp_lower or "low_fit_technical" in exp_lower:
                 is_core_role = False

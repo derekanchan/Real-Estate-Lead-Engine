@@ -6,7 +6,7 @@ from uuid import UUID
 
 from supabase import Client
 
-from app.core.database import get_supabase_client
+from app.core.database import execute_with_retry, get_supabase_client
 from app.domain.evidence import Evidence, EvidenceCategory
 from app.repositories.exceptions import RepositoryError
 
@@ -63,11 +63,13 @@ class EvidenceRepository:
         """
         id_str = str(evidence_id)
         try:
-            response = (
-                self._client.table("evidence")
-                .select("*")
-                .eq("id", id_str)
-                .execute()
+            response = execute_with_retry(
+                lambda: (
+                    self._client.table("evidence")
+                    .select("*")
+                    .eq("id", id_str)
+                    .execute()
+                )
             )
             if not response.data:
                 return None
@@ -85,11 +87,13 @@ class EvidenceRepository:
         """
         doc_id_str = str(document_id)
         try:
-            response = (
-                self._client.table("evidence")
-                .select("*")
-                .eq("source_document_id", doc_id_str)
-                .execute()
+            response = execute_with_retry(
+                lambda: (
+                    self._client.table("evidence")
+                    .select("*")
+                    .eq("source_document_id", doc_id_str)
+                    .execute()
+                )
             )
             if not response.data:
                 return []

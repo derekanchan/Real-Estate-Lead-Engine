@@ -1,5 +1,5 @@
 /**
- * AI Job Hunter — Operator Review Dashboard SPA
+ * Real Estate Lead Engine — Operator Review Dashboard SPA
  * Clean, modern client communicating exclusively with backend REST API contracts.
  */
 
@@ -723,7 +723,7 @@
     });
   }
 
-  // --- All Jobs Inventory Views (Phase 6B) ---
+  // --- All Leads Inventory Views (Phase 6B) ---
   function setViewMode(mode) {
     state.viewMode = mode;
 
@@ -779,7 +779,7 @@
       renderAllJobsPagination();
       renderAllJobsCards();
     } catch (err) {
-      showToast(`Failed to load All Jobs: ${err.message}`, 'error');
+      showToast(`Failed to load All Leads: ${err.message}`, 'error');
     } finally {
       if (el.allJobsLoadingState) el.allJobsLoadingState.style.display = 'none';
       if (el.allJobsCards) el.allJobsCards.style.display = 'flex';

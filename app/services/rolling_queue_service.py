@@ -55,7 +55,7 @@ class RollingQueueResult:
 class RollingQueueService:
     """
     Service responsible for deterministic ranking and capacity enforcement
-    for the AI Job Hunter Rolling Top-25 active opportunity queue.
+    for the Real Estate Lead Engine Rolling Top-25 active opportunity queue.
 
     Pure in-memory calculation:
     - Never mutates input collections.

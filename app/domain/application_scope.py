@@ -184,3 +184,23 @@ class ApplicationScope:
             minimum_match_score=70.0,
             priority_strategy=PriorityStrategy.BALANCED,
         )
+
+    @classmethod
+    def real_estate(cls) -> ApplicationScope:
+        """
+        Real Estate Lead Engine scope accepting residential, commercial, and advisory
+        opportunities evaluated via YAML market profiles without marketing capability caps.
+        """
+        return cls(
+            accepted_locations=frozenset(LocationType),
+            accepted_arrangements=frozenset(WorkArrangement),
+            preferred_industries=("Real Estate",),
+            exclusions=(
+                "Unregistered Broker",
+                "Spam",
+                "Do Not Disturb",
+            ),
+            daily_opportunity_target=25,
+            minimum_match_score=50.0,
+            priority_strategy=PriorityStrategy.BALANCED,
+        )

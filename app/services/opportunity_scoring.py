@@ -21,6 +21,8 @@ from app.domain.opportunity_score import (
     ScoreFactor,
     ScoreFactorType,
 )
+from app.profiles.loader import load_market_profile
+from app.profiles.scorer import ProfileLeadScorer
 from app.services.application_scope_evaluator import (
     ConstraintStatus,
     DeterministicEvaluationResult,
@@ -160,6 +162,9 @@ class OpportunityScoringService:
         )
 
         # 2. Reconcile Final Score
+        if not is_disqualified and self._is_real_estate_lead(scope, evidence_list):
+            return self._score_real_estate_lead(scope, evidence_list)
+
         is_cap_profile = any(s in scope.preferred_skills for s in (PRIMARY_CAPABILITIES + SECONDARY_CAPABILITIES))
         if is_disqualified:
             overall_score = 0.0
@@ -287,6 +292,193 @@ class OpportunityScoringService:
                 "experience": 0.10,
                 "industry": 0.05,
             }
+
+    @staticmethod
+    def _is_real_estate_lead(
+        scope: ApplicationScope,
+        evidence_list: Sequence[Evidence],
+    ) -> bool:
+        """Detect whether the scope or extracted evidence represents a real-estate lead."""
+        if any("real estate" in ind.lower() for ind in scope.preferred_industries):
+            return True
+
+        title_text = " ".join(e.value for e in evidence_list if e.category.value == "job_title").lower()
+        if any(tok in title_text for tok in ("real estate", "property advisor", "leasing director", "brokerage")):
+            return True
+
+        re_markers = {
+            "commercial real estate",
+            "residential",
+            "mixed-use",
+            "development plots",
+            "off-market",
+            "maharera",
+            "k-rera",
+            "up-rera",
+            "hrera",
+            "ts-rera",
+            "rera",
+            "deal structuring",
+            "loi",
+            "building permit",
+            "multifamily",
+            "grade a office",
+            "commercial lease",
+            "carpet area",
+            "cap rate",
+            "noi",
+        }
+        skills_lower = {e.value.lower() for e in evidence_list if e.category.value in ("skill", "technology")}
+        return len(skills_lower & re_markers) >= 2
+
+    @staticmethod
+    def _select_market_profile_name(combined_text: str) -> str | None:
+        """Infer india_real_estate vs us_real_estate when regional markers are unambiguous."""
+        lowered = combined_text.lower()
+        india_markers = (
+            "maharera",
+            "k-rera",
+            "up-rera",
+            "hrera",
+            "ts-rera",
+            "rera",
+            "mumbai",
+            "thane",
+            "mira road",
+            "ghodbunder",
+            "bengaluru",
+            "whitefield",
+            "pune",
+            "hyderabad",
+            "gurugram",
+            "noida",
+            "chennai",
+            "ahmedabad",
+            "lakhs",
+            "crores",
+            "carpet area",
+            "bhk",
+        )
+        if any(m in lowered for m in india_markers):
+            return "india_real_estate"
+        us_markers = (
+            "building permit",
+            "zip code",
+            "cap rate",
+            "austin",
+            "miami",
+            "dallas",
+            "phoenix",
+            "charlotte",
+            "denver",
+            "atlanta",
+            "nashville",
+            "tampa",
+            "houston",
+            "chicago",
+            "new york",
+            "brickell",
+            "triple net",
+            "broker of record",
+            "multifamily",
+        )
+        if any(m in lowered for m in us_markers):
+            return "us_real_estate"
+        return None
+
+    def _score_real_estate_lead(
+        self,
+        scope: ApplicationScope,
+        evidence_list: Sequence[Evidence],
+    ) -> OpportunityScoreResult:
+        """Score a real-estate lead directly via ProfileLeadScorer without marketing caps."""
+        title_val = next((e.value for e in evidence_list if e.category.value == "job_title"), "")
+        loc_vals = [e.value for e in evidence_list if e.category.value == "location"]
+        skill_vals = [e.value for e in evidence_list if e.category.value in ("skill", "technology")]
+        salary_vals = [e.value for e in evidence_list if e.category.value == "salary"]
+        support_texts = list(dict.fromkeys(e.supporting_text for e in evidence_list if e.supporting_text))
+
+        combined_text = " ".join([title_val, *loc_vals, *skill_vals, *salary_vals, *support_texts])
+        profile_name = self._select_market_profile_name(combined_text)
+        profile = load_market_profile(profile_name)
+        scorer = ProfileLeadScorer(profile)
+
+        skills_lower = {s.lower() for s in skill_vals}
+        property_type = next(
+            (
+                pt
+                for pt in ("Commercial Real Estate", "Mixed-Use", "Residential", "Development Plots", "Multifamily", "Grade A Office")
+                if pt.lower() in skills_lower
+            ),
+            None,
+        )
+        rera_authority = next(
+            (auth for auth in ("MahaRERA", "K-RERA", "UP-RERA", "HRERA", "TS-RERA") if auth.lower() in skills_lower),
+            None,
+        )
+
+        record = {
+            "id": str(evidence_list[0].source_document_id) if evidence_list else "lead",
+            "title": title_val or "Real Estate Lead",
+            "location": ", ".join(dict.fromkeys(loc_vals)),
+            "property_type": property_type,
+            "rera_authority": rera_authority,
+            "raw_content": combined_text,
+        }
+        re_score = scorer.score_record(record)
+
+        weights = profile.scoring_weights
+        dimension_scores = tuple(
+            DimensionScore(
+                dimension=dim_name,
+                score=round((pts / (weights[dim_name] * 100.0)) * 100.0, 2) if weights.get(dim_name) else 0.0,
+                weight=float(weights.get(dim_name, 0.0)),
+                weighted_score=round(float(pts), 2),
+                explanation=f"Market profile '{profile.market}' score for {dim_name}.",
+                is_unknown=(pts == 0.0),
+            )
+            for dim_name, pts in re_score.dimension_scores.items()
+        )
+
+        if re_score.disqualified:
+            priority = PriorityTier.DISQUALIFIED
+        elif re_score.priority_tier == "high":
+            priority = PriorityTier.HIGH
+        elif re_score.priority_tier == "medium":
+            priority = PriorityTier.MEDIUM
+        else:
+            priority = PriorityTier.LOW
+
+        positive_factors = tuple(
+            ScoreFactor(
+                dimension=dim_name,
+                factor_type=ScoreFactorType.POSITIVE,
+                contribution=round(float(pts), 2),
+                explanation=f"{dim_name} contributed {pts:.2f} points under {profile.market} profile.",
+            )
+            for dim_name, pts in re_score.dimension_scores.items()
+            if pts > 0.0
+        )
+
+        explanation = (
+            f"Real Estate Lead ({profile.market.upper()} profile): scored {re_score.total_score}/100 "
+            f"with priority {priority.value.upper()}. "
+            f"Matched keywords: {', '.join(re_score.matched_keywords) or 'none'}; "
+            f"locations: {', '.join(re_score.matched_locations) or 'none'}."
+        )
+
+        return OpportunityScoreResult(
+            overall_score=re_score.total_score,
+            priority=priority,
+            is_eligible=not re_score.disqualified,
+            dimension_scores=dimension_scores,
+            positive_factors=positive_factors,
+            negative_factors=(),
+            unknown_factors=(),
+            daily_opportunity_target=scope.daily_opportunity_target,
+            priority_strategy=scope.priority_strategy,
+            explanation=explanation,
+        )
 
     # --- Dimension Scoring Methods ---
 

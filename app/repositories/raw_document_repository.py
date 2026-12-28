@@ -6,7 +6,7 @@ from uuid import UUID
 
 from supabase import Client
 
-from app.core.database import get_supabase_client
+from app.core.database import execute_with_retry, get_supabase_client
 from app.domain.raw_document import DocumentType, RawDocument, SourceType
 from app.repositories.exceptions import DuplicateDocumentError, RepositoryError
 
@@ -112,11 +112,13 @@ class RawDocumentRepository:
         id_str = str(document_id)
 
         try:
-            response = (
-                self._client.table("raw_documents")
-                .select("*")
-                .eq("id", id_str)
-                .execute()
+            response = execute_with_retry(
+                lambda: (
+                    self._client.table("raw_documents")
+                    .select("*")
+                    .eq("id", id_str)
+                    .execute()
+                )
             )
 
             if not response.data:
@@ -139,13 +141,15 @@ class RawDocumentRepository:
         Retrieve a RawDocument by the unique (source, source_url) key.
         """
         try:
-            response = (
-                self._client.table("raw_documents")
-                .select("*")
-                .eq("source", source.value)
-                .eq("source_url", source_url)
-                .limit(1)
-                .execute()
+            response = execute_with_retry(
+                lambda: (
+                    self._client.table("raw_documents")
+                    .select("*")
+                    .eq("source", source.value)
+                    .eq("source_url", source_url)
+                    .limit(1)
+                    .execute()
+                )
             )
 
             if not response.data:

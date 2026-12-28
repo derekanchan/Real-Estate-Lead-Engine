@@ -1,3 +1,5 @@
+"""FastAPI application entrypoint for the Real Estate Lead Engine API."""
+
 from __future__ import annotations
 
 from datetime import datetime, timezone
@@ -8,20 +10,25 @@ from pathlib import Path
 
 from fastapi import Depends, FastAPI, HTTPException, Query, status
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, field_validator
 
 from app.domain.adaptive_intelligence import (
     AdaptiveOpportunityAssessment,
     AdaptiveRankingSignal,
 )
-from app.domain.application_scope import LocationType, PriorityStrategy, WorkArrangement
+from app.domain.application_scope import (
+    ApplicationScope,
+    LocationType,
+    PriorityStrategy,
+    WorkArrangement,
+)
 from app.domain.application_submission import (
     ApplicationSubmissionRequest,
     ApplicationSubmissionResult,
     SubmissionChannel,
 )
 from app.domain.historical_intelligence import HistoricalIntelligenceReport, ReliabilityLevel
-from app.domain.opportunity import PipelineStatus
+from app.domain.opportunity import Opportunity, PipelineStatus
 from app.domain.opportunity_outcome import (
     OpportunityOutcome,
     OutcomeDecisionSnapshot,
@@ -35,11 +42,15 @@ from app.domain.opportunity_recommendation import (
 )
 from app.domain.opportunity_score import OpportunityScoreResult, PriorityTier
 from app.domain.raw_document import DocumentType, RawDocument, SourceType
+from app.core.database import execute_with_retry
 from app.repositories.exceptions import RepositoryError
 from app.repositories.opportunity_outcome_repository import OpportunityOutcomeRepository
 from app.repositories.opportunity_repository import OpportunityRepository
 from app.services.adaptive_opportunity_prioritizer import AdaptiveOpportunityPrioritizer
-from app.services.application_scope_evaluator import EvaluationStatus
+from app.services.application_scope_evaluator import (
+    DeterministicApplicationScopeEvaluator,
+    EvaluationStatus,
+)
 from app.services.application_submission_service import ApplicationSubmissionService
 from app.services.document_persistence_service import (
     DocumentPersistenceService,
@@ -71,10 +82,12 @@ from app.services.opportunity_persistence_service import (
     OpportunityDetail,
     OpportunityPersistenceService,
 )
+from app.services.opportunity_recommendation import OpportunityRecommendationService
+from app.services.opportunity_scoring import OpportunityScoringService
 
 app = FastAPI(
-    title="AI Job Hunter API",
-    description="API for job discovery, evidence extraction, pipeline management, and historical outcome tracking.",
+    title="Real Estate Lead Engine API",
+    description="API for real estate lead discovery, evidence extraction, pipeline management, and historical outcome tracking.",
     version="0.4.0",
 )
 
@@ -209,14 +222,23 @@ class DailyOpportunityListResponse(BaseModel):
 
 @app.get("/health")
 def health_check():
+    """Health check endpoint for verifying Real Estate Lead Engine API availability."""
     return {"status": "ok"}
 
 
-@app.post("/jobs/extract-evidence", response_model=JobExtractionResponse)
+@app.post(
+    "/jobs/extract-evidence",
+    response_model=JobExtractionResponse,
+    summary="Extract and persist lead evidence",
+)
 def extract_and_persist_job_evidence(
     request: JobExtractionRequest,
     persistence_service: DocumentPersistenceService = Depends(get_persistence_service),
 ):
+    """
+    Extract structured real estate lead evidence from a raw source document
+    and persist both the document and extracted evidence to storage.
+    """
     document = RawDocument(
         source=request.source,
         document_type=DocumentType.JOB_POSTING,
@@ -245,11 +267,19 @@ def extract_and_persist_job_evidence(
     return _to_job_extraction_response(persisted)
 
 
-@app.get("/jobs/{document_id}", response_model=JobExtractionResponse)
+@app.get(
+    "/jobs/{document_id}",
+    response_model=JobExtractionResponse,
+    summary="Get persisted lead document and evidence",
+)
 def get_job_document(
     document_id: UUID,
     persistence_service: DocumentPersistenceService = Depends(get_persistence_service),
 ):
+    """
+    Retrieve a persisted real estate lead source document and its extracted
+    evidence by document ID.
+    """
     try:
         persisted = persistence_service.get_document_with_evidence(document_id)
     except RepositoryError as exc:
@@ -663,7 +693,7 @@ def submit_application(
     submission_service: ApplicationSubmissionService = Depends(get_application_submission_service),
 ):
     """
-    Record an explicit operator-approved application submission.
+    Record an explicit operator-approved outreach submission for a real estate lead opportunity.
     Transitions PipelineStatus.REVIEWED -> APPLIED and logs an immutable OutcomeEvent.
     """
     try:
@@ -981,7 +1011,7 @@ def tailor_opportunity_application(
     persistence_service: DocumentPersistenceService = Depends(get_persistence_service),
 ):
     """
-    Generate an evidence-grounded, candidate-verified resume tailoring draft and cover letter.
+    Generate an evidence-grounded outreach tailoring draft and cover note for a real estate lead opportunity.
     Pure read/synthesis operation with zero database mutations.
     """
     from app.services.resume_tailoring_service import ResumeTailoringService
@@ -1684,8 +1714,8 @@ def get_tailoring_preparation_synthesis(
     human_review_repo: HumanOpportunityReviewRepository = Depends(get_human_review_repository),
 ):
     """
-    Generate an evidence-grounded, anti-hallucinatory read-only tailoring synthesis
-    for an approved opportunity with an authoritative Human YES decision.
+    Generate an evidence-grounded, anti-hallucinatory read-only outreach synthesis
+    for an approved real estate lead opportunity with an authoritative Human YES decision.
     Pure read/synthesis with ZERO database mutations.
     """
     # 1. Load Opportunity
@@ -2209,12 +2239,12 @@ class OpportunityDossierResponse(BaseModel):
 @app.get(
     "/api/v1/opportunities",
     response_model=PaginatedOpportunityListResponse,
-    tags=["All Jobs"],
+    tags=["All Leads"],
 )
 def list_all_opportunities(
     page: int = Query(1, ge=1, description="1-based page index"),
     page_size: int = Query(25, ge=1, le=100, description="Records per page (default 25, max 100)"),
-    q: str | None = Query(None, description="Case-insensitive search across title, company, source, and URL"),
+    q: str | None = Query(None, description="Case-insensitive search across lead title, brokerage/company, source, and URL"),
     stage_a: str | None = Query(None, description="Filter by Stage A recommendation (apply, review, skip, all)"),
     stage_b: str | None = Query(None, description="Filter by Stage B suitability state (has_assessment, no_assessment, strong_fit, good_fit, review, disqualified, all)"),
     human_review: str | None = Query(None, description="Filter by human review decision (unreviewed, yes, maybe, no, all)"),
@@ -2224,8 +2254,8 @@ def list_all_opportunities(
     human_review_repo: HumanOpportunityReviewRepository = Depends(get_human_review_repository),
 ):
     """
-    Paginated inventory of all stored opportunities.
-    Provides server-side search, filtering, and deterministic ordering across the entire 604+ job universe.
+    Paginated inventory of all stored real estate lead opportunities.
+    Provides server-side search, filtering, and deterministic ordering across the entire stored lead universe.
     Zero database mutations; read-only projection.
     """
     bounded_page = max(1, page)
@@ -2242,17 +2272,21 @@ def list_all_opportunities(
     if q and q.strip() and client:
         search_term = f"%{q.strip()}%"
         try:
-            found_docs = (
-                client.table("raw_documents")
-                .select("id")
-                .or_(f"source_url.ilike.{search_term},source.ilike.{search_term},raw_content.ilike.{search_term}")
-                .execute()
+            found_docs = execute_with_retry(
+                lambda: (
+                    client.table("raw_documents")
+                    .select("id")
+                    .or_(f"source_url.ilike.{search_term},source.ilike.{search_term},raw_content.ilike.{search_term}")
+                    .execute()
+                )
             )
-            found_ev = (
-                client.table("evidence")
-                .select("source_document_id")
-                .ilike("value", search_term)
-                .execute()
+            found_ev = execute_with_retry(
+                lambda: (
+                    client.table("evidence")
+                    .select("source_document_id")
+                    .ilike("value", search_term)
+                    .execute()
+                )
             )
             doc_ids_set = set()
             if found_docs.data:
@@ -2327,6 +2361,7 @@ def list_all_opportunities(
         total_pages = (total_count + bounded_size - 1) // bounded_size if total_count > 0 else 0
         return PaginatedOpportunityListResponse(
             items=[],
+            total=total_count,
             total_count=total_count,
             page=bounded_page,
             page_size=bounded_size,
@@ -2340,16 +2375,19 @@ def list_all_opportunities(
     doc_ids_str = list(set(str(o.source_document_id) for o in opportunities))
 
     docs_by_id: dict[str, Any] = {}
+    ev_by_doc: dict[str, list[dict[str, Any]]] = {}
     assessments_by_opp: dict[str, Any] = {}
     reviews_by_opp: dict[str, Any] = {}
 
     if client:
         try:
-            doc_res = (
-                client.table("raw_documents")
-                .select("id, source, source_url, raw_content, collected_at")
-                .in_("id", doc_ids_str)
-                .execute()
+            doc_res = execute_with_retry(
+                lambda: (
+                    client.table("raw_documents")
+                    .select("id, source, source_url, raw_content, collected_at")
+                    .in_("id", doc_ids_str)
+                    .execute()
+                )
             )
             for r in (doc_res.data or []):
                 docs_by_id[str(r["id"])] = r
@@ -2357,12 +2395,29 @@ def list_all_opportunities(
             pass
 
         try:
-            ass_res = (
-                client.table("candidate_suitability_assessments")
-                .select("*")
-                .in_("opportunity_id", opp_ids_str)
-                .order("assessed_at", desc=True)
-                .execute()
+            ev_res = execute_with_retry(
+                lambda: (
+                    client.table("evidence")
+                    .select("source_document_id, category, value")
+                    .in_("source_document_id", doc_ids_str)
+                    .execute()
+                )
+            )
+            for r in (ev_res.data or []):
+                dk = str(r["source_document_id"])
+                ev_by_doc.setdefault(dk, []).append(r)
+        except Exception:
+            pass
+
+        try:
+            ass_res = execute_with_retry(
+                lambda: (
+                    client.table("candidate_suitability_assessments")
+                    .select("*")
+                    .in_("opportunity_id", opp_ids_str)
+                    .order("assessed_at", desc=True)
+                    .execute()
+                )
             )
             for r in (ass_res.data or []):
                 k = str(r["opportunity_id"])
@@ -2372,12 +2427,14 @@ def list_all_opportunities(
             pass
 
         try:
-            rev_res = (
-                client.table("human_opportunity_reviews")
-                .select("*")
-                .in_("opportunity_id", opp_ids_str)
-                .order("decided_at", desc=True)
-                .execute()
+            rev_res = execute_with_retry(
+                lambda: (
+                    client.table("human_opportunity_reviews")
+                    .select("*")
+                    .in_("opportunity_id", opp_ids_str)
+                    .order("decided_at", desc=True)
+                    .execute()
+                )
             )
             for r in (rev_res.data or []):
                 k = str(r["opportunity_id"])
@@ -2392,12 +2449,19 @@ def list_all_opportunities(
         opp_k = str(opp.id)
         doc_k = str(opp.source_document_id)
         raw_doc = docs_by_id.get(doc_k, {})
+        doc_evs = ev_by_doc.get(doc_k, [])
         content = raw_doc.get("raw_content") or ""
         src_url = raw_doc.get("source_url") or ""
         source_name = raw_doc.get("source") or "Job Board"
 
-        job_title = resolve_job_title(content, src_url, None)
-        company = resolve_job_company(content, src_url, None)
+        ev_title = next((str(e["value"]).strip() for e in doc_evs if e.get("category") == "job_title" and e.get("value")), None)
+        ev_company = next((str(e["value"]).strip() for e in doc_evs if e.get("category") == "company" and e.get("value")), None)
+        loc_vals = [str(e["value"]).strip() for e in doc_evs if e.get("category") == "location" and e.get("value")]
+        location_str = ", ".join(dict.fromkeys(loc_vals)) if loc_vals else None
+        remote_ev = next((str(e["value"]).strip() for e in doc_evs if e.get("category") == "remote_policy" and e.get("value")), None)
+
+        job_title = resolve_job_title(content, src_url, ev_title)
+        company = resolve_job_company(content, src_url, ev_company)
 
         assessment = assessments_by_opp.get(opp_k)
         stage_b_rec = None
@@ -2432,6 +2496,8 @@ def list_all_opportunities(
                 company=company,
                 source=source_name,
                 source_url=src_url,
+                location=location_str,
+                remote_status=remote_ev,
                 queue_position=opp.queue_position,
                 priority_rank=global_priority_rank,
                 global_priority_rank=global_priority_rank,
@@ -2469,7 +2535,7 @@ def list_all_opportunities(
 @app.get(
     "/api/v1/opportunities/{opportunity_id}/dossier",
     response_model=OpportunityDossierResponse,
-    tags=["All Jobs"],
+    tags=["All Leads"],
 )
 def get_opportunity_dossier(
     opportunity_id: UUID,
@@ -2478,7 +2544,7 @@ def get_opportunity_dossier(
     human_review_repo: HumanOpportunityReviewRepository = Depends(get_human_review_repository),
 ) -> OpportunityDossierResponse:
     """
-    Retrieve unified read-only dossier for any opportunity (both in and outside Top 25).
+    Retrieve unified read-only dossier for any real estate lead opportunity (both in and outside Top 25).
     Zero persistence side effects; no automatic evaluation; read-only.
     """
     opp = opp_repo.get_by_id(opportunity_id)
@@ -2702,6 +2768,173 @@ def get_opportunity_dossier(
         stage_b=stage_b_section,
         human_review=human_review_section,
         tailoring=tailoring_section,
+    )
+
+
+class LeadIngestRequest(BaseModel):
+    source: str = "n8n"
+    raw_content: str
+    source_url: str | None = None
+    document_type: str = "job_posting"
+    collected_at: datetime | None = None
+
+    @field_validator("raw_content")
+    @classmethod
+    def validate_raw_content_non_empty(cls, value: str) -> str:
+        if not value or not value.strip():
+            raise ValueError("raw_content must not be empty.")
+        return value
+
+
+class LeadIngestResponse(BaseModel):
+    document_id: UUID
+    opportunity_id: UUID
+    job_title: str
+    location: str | None = None
+    evidence_count: int
+    stage_a_score: float
+    stage_a_priority: str
+    recommendation: str
+    status: str
+
+
+def _resolve_ingest_source_type(source: str) -> SourceType:
+    """Map external source labels such as 'n8n' to valid RawDocument SourceType enum values."""
+    normalized = (source or "").strip().lower()
+    try:
+        return SourceType(normalized)
+    except ValueError:
+        return SourceType.MANUAL
+
+
+@app.post(
+    "/api/v1/leads/ingest",
+    response_model=LeadIngestResponse,
+    tags=["All Leads"],
+    summary="Ingest, extract evidence, and score a real-estate lead",
+)
+def ingest_real_estate_lead(
+    request: LeadIngestRequest,
+    persistence_service: DocumentPersistenceService = Depends(get_persistence_service),
+    opp_repo: OpportunityRepository = Depends(get_opportunity_repository),
+) -> LeadIngestResponse:
+    """
+    Single-call real-estate lead intake endpoint for n8n workflows and batch scripts.
+
+    Persists or deduplicates the RawDocument, extracts real-estate Evidence items,
+    evaluates and scores the lead under ApplicationScope.real_estate(), and persists
+    or updates the resulting Opportunity row.
+    """
+    try:
+        doc_type = DocumentType(request.document_type.strip().lower())
+    except ValueError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            detail=f"Unsupported document_type '{request.document_type}'.",
+        ) from exc
+
+    document = RawDocument(
+        source=_resolve_ingest_source_type(request.source),
+        document_type=doc_type,
+        raw_content=request.raw_content,
+        source_url=request.source_url,
+        collected_at=request.collected_at or datetime.now(timezone.utc),
+    )
+
+    extracted_evidence = extractor.extract(document)
+
+    try:
+        persisted = persistence_service.persist_document_with_evidence(
+            document=document,
+            evidence=extracted_evidence,
+        )
+        persisted_doc = persisted.document
+        persisted_evidence = list(persisted.evidence)
+        if persisted.is_duplicate:
+            existing_bundle = persistence_service.get_document_with_evidence(persisted_doc.id)
+            if existing_bundle is not None:
+                persisted_evidence = list(existing_bundle.evidence)
+    except RepositoryError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail=f"Failed to persist real-estate lead document: {exc}",
+        ) from exc
+    except ValueError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            detail=str(exc),
+        ) from exc
+
+    scope = ApplicationScope.real_estate()
+    eval_res = DeterministicApplicationScopeEvaluator().evaluate(scope, persisted_evidence)
+    score_res = OpportunityScoringService().score(
+        scope=scope,
+        deterministic_result=eval_res,
+        evidence=persisted_evidence,
+    )
+    rec_res = OpportunityRecommendationService().recommend(
+        scope=scope,
+        deterministic_result=eval_res,
+        score_result=score_res,
+        evidence=persisted_evidence,
+    )
+
+    try:
+        existing_opps = opp_repo.get_by_source_document_id(persisted_doc.id)
+        if existing_opps:
+            saved_opp = opp_repo.update_evaluation_fields(
+                opportunity_id=existing_opps[0].id,
+                recommendation=rec_res.recommendation,
+                opportunity_score=score_res.overall_score,
+                priority=score_res.priority,
+                recommendation_confidence=rec_res.confidence,
+                evaluated_at=datetime.now(timezone.utc),
+            )
+            if saved_opp is None:
+                saved_opp = existing_opps[0]
+        else:
+            saved_opp = opp_repo.save(
+                Opportunity(
+                    source_document_id=persisted_doc.id,
+                    status=PipelineStatus.EVALUATED,
+                    recommendation=rec_res.recommendation,
+                    opportunity_score=score_res.overall_score,
+                    priority=score_res.priority,
+                    recommendation_confidence=rec_res.confidence,
+                )
+            )
+    except RepositoryError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail=f"Failed to persist real-estate lead opportunity: {exc}",
+        ) from exc
+
+    ev_title = next(
+        (e.value for e in persisted_evidence if e.category.value == "job_title" and e.value),
+        None,
+    )
+    job_title = resolve_job_title(
+        persisted_doc.raw_content,
+        persisted_doc.source_url or "",
+        ev_title,
+    )
+    loc_vals = [
+        e.value.strip()
+        for e in persisted_evidence
+        if e.category.value == "location" and e.value and e.value.strip()
+    ]
+    location_str = ", ".join(dict.fromkeys(loc_vals)) if loc_vals else None
+
+    return LeadIngestResponse(
+        document_id=persisted_doc.id,
+        opportunity_id=saved_opp.id,
+        job_title=job_title,
+        location=location_str,
+        evidence_count=len(persisted_evidence),
+        stage_a_score=saved_opp.opportunity_score,
+        stage_a_priority=saved_opp.priority.value,
+        recommendation=saved_opp.recommendation.value,
+        status=saved_opp.status.value,
     )
 
 

@@ -48,6 +48,10 @@ locations:
     - Golf Course Extension
     - Cyber City
     - Sector 62
+    - Mira Road East
+    - Ghodbunder Road
+    - Thane West
+    - Mumbai / Thane Corridor
   pin_prefixes:
     - "560"
     - "400"
@@ -70,6 +74,11 @@ keywords:
     - grade a office
     - commercial lease
     - occupancy certificate
+    - commercial real estate
+    - off-market
+    - deal structuring
+    - brokerage
+    - retainer
   property_signals:
     - rera registration
     - pin code
@@ -81,6 +90,11 @@ keywords:
     - builder floor
     - maharera
     - k-rera
+    - mixed-use
+    - development plots
+    - loi
+    - developer relationships
+    - crm pipeline
   negative_signals:
     - unregistered broker
     - spam

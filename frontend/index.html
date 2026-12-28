@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="AI Job Hunter - Operator Review Dashboard">
-  <title>AI Job Hunter — Operator Review</title>
+  <meta name="description" content="Real Estate Lead Engine - Operator Review Dashboard">
+  <title>Real Estate Lead Engine — Operator Review Console</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -17,7 +17,7 @@
       <div class="brand-logo">
         <span class="logo-icon">⚡</span>
         <div class="brand-text">
-          <span class="brand-name">AI Job Hunter</span>
+          <span class="brand-name">Real Estate Lead Engine</span>
           <span class="app-subtitle">Operator Review Console</span>
         </div>
       </div>
@@ -52,7 +52,7 @@
       <!-- Top-Level Navigation Switcher: Top25 vs All Jobs -->
       <div class="view-mode-tabs" id="viewModeTabs">
         <button type="button" class="view-tab-btn active" id="tabModeQueue" data-mode="queue">Top-25 Queue</button>
-        <button type="button" class="view-tab-btn" id="tabModeAll" data-mode="all">All Jobs Inventory (<span id="allJobsUniverseCount">--</span>)</button>
+        <button type="button" class="view-tab-btn" id="tabModeAll" data-mode="all">All Leads Inventory (<span id="allJobsUniverseCount">--</span>)</button>
       </div>
 
       <!-- Top-25 Queue Controls -->
@@ -208,8 +208,8 @@
       <!-- Detail Empty State (When no opportunity selected) -->
       <div class="detail-empty-state" id="detailEmptyState">
         <div class="empty-hero-icon">📋</div>
-        <h2>Select an opportunity to review</h2>
-        <p>Choose an item from the daily queue on the left to inspect evidence, scores, role classification, and record review decisions.</p>
+        <h2>Select a lead to review</h2>
+        <p>Choose a lead from the queue on the left to inspect evidence, scores, qualification details, and record review decisions.</p>
       </div>
 
       <!-- Detail Loading State -->
@@ -790,7 +790,7 @@
               <div class="analytics-header-row">
                 <div>
                   <h3 class="section-title" style="margin-bottom: 4px;">Pipeline Conversion & Outcome Telemetry</h3>
-                  <p class="section-desc" style="margin-bottom: 0;">Empirical funnel progression, ATS source performance, and score-band calibration across the job hunting lifecycle.</p>
+                  <p class="section-desc" style="margin-bottom: 0;">Empirical funnel progression, ATS source performance, and score-band calibration across the lead engine lifecycle.</p>
                 </div>
                 <div>
                   <button class="btn btn-secondary btn-sm" id="btnRefreshAnalytics" title="Refresh Analytics Data">

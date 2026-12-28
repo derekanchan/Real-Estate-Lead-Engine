@@ -42,6 +42,12 @@ locations:
     - Atlanta
     - Nashville
     - Tampa
+    - Houston
+    - Chicago
+    - New York
+    - Dallas-Fort Worth
+    - Brickell
+    - Downtown Austin
   zip_prefixes:
     - "787"
     - "331"
@@ -61,6 +67,12 @@ keywords:
     - tenant improvement
     - rezoning
     - certificate of occupancy
+    - commercial real estate
+    - off-market
+    - deal structuring
+    - brokerage
+    - retainer
+    - commission
   property_signals:
     - sqft
     - sq ft
@@ -71,6 +83,14 @@ keywords:
     - permit valuation
     - broker of record
     - zip code
+    - mixed-use
+    - development plots
+    - loi
+    - developer relationships
+    - crm pipeline
+    - industrial
+    - triple net
+    - nnn
   negative_signals:
     - spam
     - test lead

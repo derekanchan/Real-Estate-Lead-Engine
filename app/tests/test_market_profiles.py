@@ -111,3 +111,89 @@ def test_negative_keyword_disqualifies_lead() -> None:
     assert res.disqualified is True
     assert res.total_score == 0.0
     assert res.priority_tier == "disqualified"
+
+
+def test_india_commercial_broker_retainer_and_stage_a_scoring() -> None:
+    from app.domain.application_scope import ApplicationScope
+    from app.domain.opportunity_recommendation import Recommendation
+    from app.domain.raw_document import DocumentType, RawDocument, SourceType
+    from app.services.application_scope_evaluator import DeterministicApplicationScopeEvaluator
+    from app.services.job_evidence_extractor import JobEvidenceExtractor
+    from app.services.opportunity_recommendation import OpportunityRecommendationService
+    from app.services.opportunity_scoring import OpportunityScoringService
+
+    doc = RawDocument(
+        source=SourceType.MANUAL,
+        document_type=DocumentType.JOB_POSTING,
+        raw_content=(
+            "Commercial Real Estate Broker — Mumbai / Thane Corridor. "
+            "Seeking a seasoned property advisor to source off-market residential "
+            "and mixed-use development plots in Mira Road East, Ghodbunder Road, and Thane West. "
+            "Requirements: 5+ years of MahaRERA compliance experience, direct developer "
+            "relationships, deal structuring from LOI to registration, and proficiency in "
+            "CRM pipeline tracking. Compensation: retainer plus 2% brokerage on closed transactions."
+        ),
+    )
+    evidence = JobEvidenceExtractor().extract(doc)
+
+    # Real-estate scope avoids marketing SUPPORT_FIT cap & unconfirmed work arrangement warning
+    scope = ApplicationScope.real_estate()
+    eval_res = DeterministicApplicationScopeEvaluator().evaluate(scope, evidence)
+    score_res = OpportunityScoringService().score(scope=scope, deterministic_result=eval_res, evidence=evidence)
+    rec_res = OpportunityRecommendationService().recommend(
+        scope=scope,
+        deterministic_result=eval_res,
+        score_result=score_res,
+        evidence=evidence,
+    )
+
+    assert score_res.overall_score > 70.0
+    assert score_res.priority.value in ("high", "medium")
+    assert rec_res.recommendation in (Recommendation.APPLY, Recommendation.REVIEW)
+    assert "real estate lead" in score_res.explanation.lower()
+
+    # Even with ApplicationScope.personalized(), real-estate leads bypass the 60.0 SUPPORT_FIT cap
+    pers_scope = ApplicationScope.personalized()
+    pers_eval = DeterministicApplicationScopeEvaluator().evaluate(pers_scope, evidence)
+    pers_score = OpportunityScoringService().score(scope=pers_scope, deterministic_result=pers_eval, evidence=evidence)
+    assert pers_score.overall_score == score_res.overall_score
+    assert pers_score.overall_score > 70.0
+
+
+def test_us_commercial_broker_retainer_and_stage_a_scoring() -> None:
+    from app.domain.application_scope import ApplicationScope
+    from app.domain.opportunity_recommendation import Recommendation
+    from app.domain.raw_document import DocumentType, RawDocument, SourceType
+    from app.services.application_scope_evaluator import DeterministicApplicationScopeEvaluator
+    from app.services.job_evidence_extractor import JobEvidenceExtractor
+    from app.services.opportunity_recommendation import OpportunityRecommendationService
+    from app.services.opportunity_scoring import OpportunityScoringService
+
+    doc = RawDocument(
+        source=SourceType.MANUAL,
+        document_type=DocumentType.JOB_POSTING,
+        raw_content=(
+            "Commercial Real Estate Broker — Austin / Dallas Corridor. "
+            "Seeking a seasoned property advisor to source off-market multifamily "
+            "and mixed-use development plots in Downtown Austin and Dallas. "
+            "Requirements: 5+ years of building permit and zoning experience, direct developer "
+            "relationships, deal structuring from LOI to escrow, and CRM pipeline tracking. "
+            "Compensation: retainer plus 3% commission on closed transactions."
+        ),
+    )
+    evidence = JobEvidenceExtractor().extract(doc)
+
+    scope = ApplicationScope.real_estate()
+    eval_res = DeterministicApplicationScopeEvaluator().evaluate(scope, evidence)
+    score_res = OpportunityScoringService().score(scope=scope, deterministic_result=eval_res, evidence=evidence)
+    rec_res = OpportunityRecommendationService().recommend(
+        scope=scope,
+        deterministic_result=eval_res,
+        score_result=score_res,
+        evidence=evidence,
+    )
+
+    assert "us profile" in score_res.explanation.lower()
+    assert score_res.overall_score >= 75.0
+    assert score_res.priority.value == "high"
+    assert rec_res.recommendation == Recommendation.APPLY

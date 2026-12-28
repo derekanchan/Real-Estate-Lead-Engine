@@ -159,7 +159,7 @@ class ProfileLeadScorer:
                 elif lakh_match:
                     lakhs_val = float(lakh_match.group(1))
             if lakhs_val is None:
-                return 0.0
+                return self._evaluate_commercial_fee_signal(haystack)
             min_lakhs = float(self.profile.thresholds.get("min_ticket_inr_lakhs", 75.0))
             return 1.0 if float(lakhs_val) >= min_lakhs else 0.5
 
@@ -179,7 +179,7 @@ class ProfileLeadScorer:
                     num *= 1_000.0
                 usd_val = num
         if usd_val is None:
-            return 0.0
+            return self._evaluate_commercial_fee_signal(haystack)
         min_usd = float(
             self.profile.thresholds.get(
                 "min_permit_value_usd",
@@ -187,6 +187,18 @@ class ProfileLeadScorer:
             )
         )
         return 1.0 if float(usd_val) >= min_usd else 0.5
+
+    @staticmethod
+    def _evaluate_commercial_fee_signal(haystack: str) -> float:
+        """Award partial/meaningful credit for brokerage, commission, or retainer terms."""
+        if re.search(
+            r"\b(?:retainer\b.*\b(?:brokerage|commission|fee)|\d+(?:\.\d+)?%\s*(?:brokerage|commission|fee))\b",
+            haystack,
+        ):
+            return 0.75
+        if re.search(r"\b(?:retainer|brokerage|commission)\b", haystack):
+            return 0.5
+        return 0.0
 
     def _evaluate_special_signal(self, record: Mapping[str, Any], haystack: str) -> float:
         if self.profile.rera_fields:
@@ -203,4 +215,9 @@ class ProfileLeadScorer:
             return 1.0
         if record.get("transaction_status") in self.profile.transaction_statuses:
             return 0.6
+        if any(
+            term in haystack
+            for term in ("broker of record", "brokerage", "commercial lease", "deal structuring", "off-market")
+        ):
+            return 0.5
         return 0.0

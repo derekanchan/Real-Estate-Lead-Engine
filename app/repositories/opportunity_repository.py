@@ -6,7 +6,7 @@ from uuid import UUID
 
 from supabase import Client
 
-from app.core.database import get_supabase_client
+from app.core.database import execute_with_retry, get_supabase_client
 from app.domain.opportunity import Opportunity, PipelineStatus
 from app.domain.opportunity_recommendation import Recommendation
 from app.domain.opportunity_score import PriorityTier
@@ -94,11 +94,13 @@ class OpportunityRepository:
         """
         id_str = str(opportunity_id)
         try:
-            response = (
-                self._client.table("opportunities")
-                .select("*")
-                .eq("id", id_str)
-                .execute()
+            response = execute_with_retry(
+                lambda: (
+                    self._client.table("opportunities")
+                    .select("*")
+                    .eq("id", id_str)
+                    .execute()
+                )
             )
             if not response.data:
                 return None
@@ -118,11 +120,13 @@ class OpportunityRepository:
         """
         doc_id_str = str(source_document_id)
         try:
-            response = (
-                self._client.table("opportunities")
-                .select("*")
-                .eq("source_document_id", doc_id_str)
-                .execute()
+            response = execute_with_retry(
+                lambda: (
+                    self._client.table("opportunities")
+                    .select("*")
+                    .eq("source_document_id", doc_id_str)
+                    .execute()
+                )
             )
             if not response.data:
                 return []
@@ -156,7 +160,9 @@ class OpportunityRepository:
                 )
                 query = query.eq("status", status_val)
 
-            response = query.order("queue_position").execute()
+            response = execute_with_retry(
+                lambda: query.order("queue_position").execute()
+            )
 
             if not response.data:
                 return []
@@ -176,11 +182,13 @@ class OpportunityRepository:
             return len(self.get_daily_opportunities())
 
         try:
-            response = (
-                self._client
-                .table("opportunities")
-                .select("id", count="exact", head=True)
-                .execute()
+            response = execute_with_retry(
+                lambda: (
+                    self._client
+                    .table("opportunities")
+                    .select("id", count="exact", head=True)
+                    .execute()
+                )
             )
 
             return response.count if response.count is not None else 0
@@ -271,10 +279,12 @@ class OpportunityRepository:
                     .order("id")
                 )
 
-            response = query.range(
-                bounded_offset,
-                bounded_offset + bounded_limit - 1,
-            ).execute()
+            response = execute_with_retry(
+                lambda: query.range(
+                    bounded_offset,
+                    bounded_offset + bounded_limit - 1,
+                ).execute()
+            )
 
             total_count = (
                 response.count

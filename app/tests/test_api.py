@@ -361,7 +361,7 @@ def test_serve_frontend_index_html():
     response = client.get("/")
     assert response.status_code == 200
     assert "text/html" in response.headers.get("content-type", "")
-    assert "AI Job Hunter" in response.text
+    assert "Real Estate Lead Engine" in response.text
     assert "Operator Review Console" in response.text
     assert "paneAnalytics" in response.text
     assert "kpiTotalOpps" in response.text

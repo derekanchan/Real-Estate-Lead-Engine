@@ -1,5 +1,5 @@
 """
-AI Job Hunter — Dedicated Production Acquisition Worker Daemon
+Real Estate Lead Engine — Dedicated Production Acquisition Worker Daemon
 Executes continuous hourly acquisition cycles (every 3600 seconds) against
 the 3 commissioned ATS sources: greenhouse_cloudflare, lever_leverdemo, ashby_linear.
 Strictly decoupled from FastAPI web tier.
@@ -538,7 +538,7 @@ def run_production_worker() -> None:
     signal.signal(signal.SIGTERM, _signal_handler)
 
     logger.info("=========================================================")
-    logger.info("AI JOB HUNTER — PRODUCTION ACQUISITION WORKER STARTING")
+    logger.info("REAL ESTATE LEAD ENGINE — PRODUCTION ACQUISITION WORKER STARTING")
     logger.info("Authoritative Polling Interval: %s seconds", POLLING_INTERVAL_SECONDS)
     logger.info("Lease TTL: %s seconds", LEASE_TTL_SECONDS)
     logger.info("=========================================================")
@@ -665,7 +665,7 @@ def run_production_worker() -> None:
 
         except Exception as exc:
             if not _running:
-                logger.info("AI Job Hunter production acquisition worker terminated gracefully.")
+                logger.info("Real Estate Lead Engine production acquisition worker terminated gracefully.")
                 return
 
             if _is_transient_network_error(exc):
@@ -707,7 +707,7 @@ def run_production_worker() -> None:
                 sleep_elapsed += sleep_chunk
 
             if not _running:
-                logger.info("AI Job Hunter production acquisition worker terminated gracefully.")
+                logger.info("Real Estate Lead Engine production acquisition worker terminated gracefully.")
                 return
 
     cycle_count = 0
@@ -782,7 +782,7 @@ def run_production_worker() -> None:
             time.sleep(1.0)
             sleep_elapsed += 1.0
 
-    logger.info("AI Job Hunter production acquisition worker terminated gracefully.")
+    logger.info("Real Estate Lead Engine production acquisition worker terminated gracefully.")
 
 
 if __name__ == "__main__":

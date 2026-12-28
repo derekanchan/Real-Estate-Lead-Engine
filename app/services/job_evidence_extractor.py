@@ -20,6 +20,10 @@ class JobEvidenceExtractor:
         evidence.extend(self._extract_job_title(document))
         evidence.extend(self._extract_technologies(document))
         evidence.extend(self._extract_marketing_capabilities(document))
+        evidence.extend(self._extract_real_estate_signals(document))
+        evidence.extend(self._extract_locations(document))
+        evidence.extend(self._extract_experience(document))
+        evidence.extend(self._extract_compensation_terms(document))
         evidence.extend(self._extract_remote_policy(document))
 
         return evidence
@@ -49,7 +53,7 @@ class JobEvidenceExtractor:
             r"^\s*#*\s*(?:our\s+(?:specialists|developers|engineers|consultants|team|network)\s+work\s+with)\b",
             r"^\s*#*\s*(?:technologies\s+(?:we|our\s+clients)\s+work\s+with)\b",
             r"^\s*#*\s*(?:join\s+our\s+talent\s+network|why\s+join\s+us)\b",
-            r"^\s*#*\s*(?:compensation(?:\s+(?:overview|structure|philosophy|strategy|bands?|ranges?))?|salary\s+(?:bands?|ranges?|structure|information)|total\s+rewards|pay\s+(?:and\s+benefits|transparency|ranges?)|benefits\s+(?:overview|and\s+perks)?)\b",
+            r"^\s*#*\s*(?:compensation\s+(?:overview|structure|philosophy|strategy|bands?|ranges?)|salary\s+(?:bands?|ranges?|structure|information)|total\s+rewards|pay\s+(?:and\s+benefits|transparency|ranges?)|benefits\s+(?:overview|and\s+perks)?)\b",
         ]
 
         job_specific_header_patterns = [
@@ -139,6 +143,24 @@ class JobEvidenceExtractor:
                             extracted_by="JobEvidenceExtractor",
                         )
                     ]
+
+        # Fallback: Real-estate / advisory headline before em-dash, en-dash, or pipe
+        first_line = lines[0]
+        headline_match = re.match(
+            r"^([A-Z][A-Za-z0-9/&,\- ]{2,70}?\b(?:Broker|Property Advisor|Real Estate Advisor|Advisor|Leasing Director|Acquisitions?(?:\s+(?:Manager|Director))?|Real Estate Consultant|Brokerage Director))\s*(?:[—–|]|\s-\s)",
+            first_line,
+        )
+        if headline_match:
+            clean_title = headline_match.group(1).strip()
+            return [
+                Evidence(
+                    category=EvidenceCategory.JOB_TITLE,
+                    value=clean_title,
+                    supporting_text=first_line,
+                    source_document_id=document.id,
+                    extracted_by="JobEvidenceExtractor",
+                )
+            ]
 
         # Fallback: Recover title from WWR URL slug if present
         if document.source_url and "weworkremotely.com/remote-jobs/" in document.source_url:
@@ -280,6 +302,229 @@ class JobEvidenceExtractor:
                         category=EvidenceCategory.SKILL,
                         value=cap_name,
                         supporting_text=matched_line,
+                        source_document_id=document.id,
+                        extracted_by="JobEvidenceExtractor",
+                    )
+                )
+
+        return evidence
+
+    def _extract_pattern_evidence(
+        self,
+        document: RawDocument,
+        patterns: list[tuple[str, str]],
+        category: EvidenceCategory,
+        *,
+        case_sensitive: bool = False,
+    ) -> list[Evidence]:
+        """Extract deduplicated Evidence records for named regex patterns from lead-specific content."""
+        job_specific_content, _ = self._segment_job_content(document.raw_content)
+        lines = [line.strip() for line in job_specific_content.splitlines() if line.strip()]
+        flags = 0 if case_sensitive else re.IGNORECASE
+        evidence: list[Evidence] = []
+        seen_values: set[str] = set()
+
+        for label, pattern in patterns:
+            if label in seen_values:
+                continue
+
+            matched_line = None
+            for line in lines:
+                if not re.match(r"^(?:job\s+title|position|role|title)\s*:", line, re.IGNORECASE):
+                    if not self._is_company_overview_line(line) and re.search(pattern, line, flags):
+                        matched_line = line
+                        break
+
+            if not matched_line:
+                for match in re.finditer(pattern, job_specific_content, flags=flags):
+                    candidate_line = self._find_supporting_line(job_specific_content, match.start())
+                    if candidate_line and not self._is_company_overview_line(candidate_line):
+                        matched_line = candidate_line
+                        break
+
+            if matched_line:
+                seen_values.add(label)
+                evidence.append(
+                    Evidence(
+                        category=category,
+                        value=label,
+                        supporting_text=matched_line,
+                        source_document_id=document.id,
+                        extracted_by="JobEvidenceExtractor",
+                    )
+                )
+
+        return evidence
+
+    def _extract_real_estate_signals(
+        self,
+        document: RawDocument,
+    ) -> list[Evidence]:
+        """Extract property/asset types, regulatory/compliance terms, and deal/transaction skills."""
+        signal_patterns: list[tuple[str, str]] = [
+            # Property / asset types & sourcing signals
+            ("Commercial Real Estate", r"\bcommercial\s+real\s+estate\b"),
+            ("Residential", r"\bresidential\b"),
+            ("Mixed-Use", r"\bmixed[\s-]+use\b"),
+            ("Development Plots", r"\bdevelopment\s+plots?\b|\bplotted\s+development\b"),
+            ("Off-Market", r"\boff[\s-]+market\b"),
+            ("Multifamily", r"\bmultifamily\b|\bmulti[\s-]+family\b"),
+            ("Grade A Office", r"\bgrade[\s-]+a\s+office\b|\boffice\s+it\s+park\b"),
+            ("Warehouse / Logistics", r"\bwarehouse(?:\s*/\s*|\s+and\s+|\s+)logistics\b"),
+            ("Ready to Move", r"\bready[\s-]+to[\s-]+move\b"),
+            ("Under Construction", r"\bunder[\s-]+construction\b"),
+            ("Carpet Area", r"\bcarpet\s+area\b"),
+            ("Cap Rate", r"\bcap\s+rate\b"),
+            ("NOI", r"\bnoi\b|\bnet\s+operating\s+income\b"),
+            ("Zoning", r"\b(?:zoning|rezoning)\b"),
+            ("Building Permit", r"\bbuilding\s+permits?\b|\bpermit\s+valuation\b"),
+            # Regulatory / compliance terms
+            ("MahaRERA", r"\bmaharera\b"),
+            ("K-RERA", r"\bk[\s-]?rera\b"),
+            ("UP-RERA", r"\bup[\s-]?rera\b"),
+            ("HRERA", r"\bhrera\b"),
+            ("TS-RERA", r"\bts[\s-]?rera\b"),
+            ("RERA", r"\brera(?:\s+(?:compliance|registered|registration))?\b"),
+            ("Occupancy Certificate", r"\boccupancy\s+certificate\b"),
+            ("Commencement Certificate", r"\bcommencement\s+certificate\b"),
+            # Deal & transaction terms
+            ("LOI", r"\bloi\b|\bletter\s+of\s+intent\b"),
+            (
+                "Registration",
+                r"\b(?:from\s+loi\s+to\s+registration|property\s+registration|rera\s+registration|deed\s+registration|agreement\s+registration)\b",
+            ),
+            ("Deal Structuring", r"\bdeal\s+structuring\b"),
+            ("Developer Relationships", r"\bdeveloper\s+relationships?\b"),
+            ("CRM Pipeline Tracking", r"\bcrm\s+pipeline(?:\s+tracking)?\b"),
+            ("Commercial Lease", r"\bcommercial\s+lease\b"),
+            ("Tenant Improvement", r"\btenant\s+improvement\b"),
+            ("Escrow", r"\bescrow\b"),
+            ("Acquisition", r"\bacquisitions?\b"),
+            ("Brokerage Hiring", r"\bbrokerage\s+hiring\b"),
+            ("Triple Net", r"\btriple[\s-]+net\b|\bnnn\b"),
+            ("Industrial Real Estate", r"\bindustrial\b"),
+        ]
+        return self._extract_pattern_evidence(document, signal_patterns, EvidenceCategory.SKILL)
+
+    def _extract_locations(
+        self,
+        document: RawDocument,
+    ) -> list[Evidence]:
+        """Extract US and India real estate markets, corridors, cities, and micro-markets."""
+        location_patterns: list[tuple[str, str]] = [
+            # Multi-word corridors & micro-markets first
+            ("Mumbai / Thane Corridor", r"\bmumbai\s*/\s*thane\s+corridor\b"),
+            ("Mira Road East", r"\bmira\s+road\s+east\b"),
+            ("Mira Road West", r"\bmira\s+road\s+west\b"),
+            ("Ghodbunder Road", r"\bghodbunder\s+road\b"),
+            ("Thane West", r"\bthane\s+west\b"),
+            ("Thane East", r"\bthane\s+east\b"),
+            ("Outer Ring Road", r"\bouter\s+ring\s+road\b"),
+            ("Lower Parel", r"\blower\s+parel\b"),
+            ("Golf Course Extension", r"\bgolf\s+course\s+extension\b"),
+            ("HITEC City", r"\bhitec\s+city\b"),
+            ("Cyber City", r"\bcyber\s+city\b"),
+            ("Sector 62", r"\bsector\s+62\b"),
+            # Core cities & micro-markets (India & US profiles)
+            ("Mumbai", r"\bmumbai\b"),
+            ("Thane", r"\bthane\b"),
+            ("BKC", r"\bbkc\b"),
+            ("Bengaluru", r"\bbengaluru\b|\bbangalore\b"),
+            ("Whitefield", r"\bwhitefield\b"),
+            ("Sarjapur", r"\bsarjapur\b"),
+            ("Pune", r"\bpune\b"),
+            ("Hinjewadi", r"\bhinjewadi\b"),
+            ("Baner", r"\bbaner\b"),
+            ("Hyderabad", r"\bhyderabad\b"),
+            ("Gachibowli", r"\bgachibowli\b"),
+            ("Gurugram", r"\bgurugram\b|\bgurgaon\b"),
+            ("Noida", r"\bnoida\b"),
+            ("Chennai", r"\bchennai\b"),
+            ("Ahmedabad", r"\bahmedabad\b"),
+            ("Austin", r"\baustin\b"),
+            ("Miami", r"\bmiami\b"),
+            ("Phoenix", r"\bphoenix\b"),
+            ("Charlotte", r"\bcharlotte\b"),
+            ("Denver", r"\bdenver\b"),
+            ("Dallas", r"\bdallas\b"),
+            ("Atlanta", r"\batlanta\b"),
+            ("Nashville", r"\bnashville\b"),
+            ("Tampa", r"\btampa\b"),
+            ("Dallas-Fort Worth", r"\bdallas[\s-]+fort\s+worth\b"),
+            ("Downtown Austin", r"\bdowntown\s+austin\b"),
+            ("Brickell", r"\bbrickell\b"),
+            ("Houston", r"\bhouston\b"),
+            ("Chicago", r"\bchicago\b"),
+            ("New York", r"\bnew\s+york\b"),
+        ]
+        return self._extract_pattern_evidence(document, location_patterns, EvidenceCategory.LOCATION)
+
+    def _extract_experience(
+        self,
+        document: RawDocument,
+    ) -> list[Evidence]:
+        """Extract numeric experience requirements such as '5+ years'."""
+        job_specific_content, _ = self._segment_job_content(document.raw_content)
+        evidence: list[Evidence] = []
+        seen: set[str] = set()
+
+        for match in re.finditer(
+            r"\b(\d+(?:\.\d+)?\s*\+?\s*(?:years?|yrs?))\b",
+            job_specific_content,
+            flags=re.IGNORECASE,
+        ):
+            normalized = re.sub(r"\s+", " ", match.group(1)).strip()
+            key = normalized.lower()
+            if key in seen:
+                continue
+            supporting_line = self._find_supporting_line(job_specific_content, match.start())
+            if not supporting_line or self._is_company_overview_line(supporting_line):
+                continue
+            seen.add(key)
+            evidence.append(
+                Evidence(
+                    category=EvidenceCategory.EXPERIENCE,
+                    value=normalized,
+                    supporting_text=supporting_line,
+                    source_document_id=document.id,
+                    extracted_by="JobEvidenceExtractor",
+                )
+            )
+
+        return evidence
+
+    def _extract_compensation_terms(
+        self,
+        document: RawDocument,
+    ) -> list[Evidence]:
+        """Extract real-estate commercial compensation terms (retainer, brokerage %, commission)."""
+        job_specific_content, _ = self._segment_job_content(document.raw_content)
+        evidence: list[Evidence] = []
+        seen: set[str] = set()
+
+        comp_patterns = (
+            r"\bretainer\s+(?:plus|\+|and)\s+\d+(?:\.\d+)?%\s*(?:brokerage|commission|fee)(?:\s+on\s+[a-z0-9\s]+)?",
+            r"\b\d+(?:\.\d+)?%\s*(?:brokerage|commission|fee)(?:\s+on\s+[a-z0-9\s]+)?",
+            r"\bretainer\b",
+            r"\b(?:inr|rs\.?|₹)\s*[\d,.]+\s*(?:lakhs?|crores?|lpa)\b",
+        )
+
+        for pat in comp_patterns:
+            for match in re.finditer(pat, job_specific_content, flags=re.IGNORECASE):
+                val = re.sub(r"\s+", " ", match.group(0)).strip(" .,:;")
+                val_lower = val.lower()
+                # Avoid overlapping subset matches when a fuller clause already matched (e.g. retainer + 2% brokerage)
+                if any(val_lower in existing or existing in val_lower for existing in seen):
+                    continue
+                supporting_line = self._find_supporting_line(job_specific_content, match.start())
+                if not supporting_line or self._is_company_overview_line(supporting_line):
+                    continue
+                seen.add(val_lower)
+                evidence.append(
+                    Evidence(
+                        category=EvidenceCategory.SALARY,
+                        value=val,
+                        supporting_text=supporting_line,
                         source_document_id=document.id,
                         extracted_by="JobEvidenceExtractor",
                     )
