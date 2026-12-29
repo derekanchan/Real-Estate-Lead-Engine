@@ -414,8 +414,12 @@ class JobEvidenceExtractor:
         location_patterns: list[tuple[str, str]] = [
             # Multi-word corridors & micro-markets first
             ("Mumbai / Thane Corridor", r"\bmumbai\s*/\s*thane\s+corridor\b"),
-            ("Mira Road East", r"\bmira\s+road\s+east\b"),
-            ("Mira Road West", r"\bmira\s+road\s+west\b"),
+            ("Mira Road East", r"\bmira\s+road\s*(?:\(e\)|\be\.?|\beast)\b"),
+            ("Kanakia Road", r"\bkanakia(?:\s+road)?\b"),
+            ("Beverly Park", r"\bbeverly\s+park\b"),
+            ("Shanti Park", r"\bshanti\s+park\b"),
+            ("Hatkesh", r"\bhatkesh(?:\s+(?:udhyog|udyog)\s+nagar|\s+nagar)?\b"),
+            ("Mira Road West", r"\bmira\s+road\s*(?:\(w\)|\bw\.?|\bwest)\b"),
             ("Ghodbunder Road", r"\bghodbunder\s+road\b"),
             ("Thane West", r"\bthane\s+west\b"),
             ("Thane East", r"\bthane\s+east\b"),

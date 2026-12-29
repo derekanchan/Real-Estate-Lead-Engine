@@ -46,7 +46,6 @@ CALIBRATION_JUDGMENTS: dict[int, str] = {
 def top25_data() -> list[dict]:
     # Look for live_top25_final_cleaned.json in scratch directory
     search_paths = [
-        Path(r"C:\Users\Admin\.gemini\antigravity-ide\brain\d05cf54c-93d3-4c1c-98a4-c1213f99bc25\scratch\live_top25_final_cleaned.json"),
         Path("scratch/live_top25_final_cleaned.json"),
     ]
     for p in search_paths:
@@ -59,7 +58,7 @@ def top25_data() -> list[dict]:
 class TestCalibration25JobsRegression:
     """
     Regression test suite verifying that Stage B Candidate Suitability Engine produces
-    behavior directionally consistent with Derek's 25 manual calibration judgments.
+    behavior directionally consistent with the 25 manual calibration judgments.
     """
 
     def test_25_jobs_calibration_consistency(self, top25_data):

@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
+import base64
 from datetime import datetime, timezone
+import html
+import re
 from typing import Any
 from uuid import UUID
 
@@ -78,6 +81,11 @@ from app.repositories.candidate_suitability_repository import CandidateSuitabili
 from app.repositories.human_review_repository import HumanOpportunityReviewRepository
 from app.services.historical_outcome_service import HistoricalOutcomeService
 from app.services.job_evidence_extractor import JobEvidenceExtractor
+from app.services.real_estate_lead_extractor import (
+    ExtractedRealEstateLead,
+    LeadPriority,
+    RealEstateLeadExtractor,
+)
 from app.services.opportunity_persistence_service import (
     OpportunityDetail,
     OpportunityPersistenceService,
@@ -2772,30 +2780,130 @@ def get_opportunity_dossier(
 
 
 class LeadIngestRequest(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+
     source: str = "n8n"
-    raw_content: str
+    raw_content: str | None = None
     source_url: str | None = None
-    document_type: str = "job_posting"
+    document_type: str = "email"
     collected_at: datetime | None = None
+    subject: str | None = None
+    sender: str | None = None
+    # Optional raw Gmail / n8n fields so workflows can skip flaky "Get a message" nodes
+    payload: dict[str, Any] | None = None
+    text: str | None = None
+    textPlain: str | None = None
+    snippet: str | None = None
 
-    @field_validator("raw_content")
-    @classmethod
-    def validate_raw_content_non_empty(cls, value: str) -> str:
-        if not value or not value.strip():
-            raise ValueError("raw_content must not be empty.")
-        return value
+
+def _decode_base64url(data: str) -> str:
+    """Safely decode Gmail URL-safe base64 data with missing padding."""
+    cleaned = data.strip()
+    if not cleaned:
+        return ""
+    padded = cleaned + "=" * ((4 - len(cleaned) % 4) % 4)
+    try:
+        return base64.urlsafe_b64decode(padded.encode("ascii")).decode("utf-8", errors="replace")
+    except Exception:
+        return ""
 
 
-class LeadIngestResponse(BaseModel):
+def _strip_html_to_text(raw_html: str) -> str:
+    """Convert HTML email body into line-preserving plain text for extraction."""
+    text = re.sub(r"(?is)<(script|style)\b[^>]*>.*?</\1>", " ", raw_html)
+    text = re.sub(r"(?i)<br\s*/?>", "\n", text)
+    text = re.sub(r"(?i)</(?:p|div|tr|li|h[1-6]|blockquote)>", "\n", text)
+    text = re.sub(r"(?s)<[^>]+>", " ", text)
+    text = html.unescape(text)
+    cleaned_lines = [re.sub(r"[ \t\r\f\v]+", " ", line).strip() for line in text.splitlines()]
+    compact = "\n".join(line for line in cleaned_lines if line)
+    return compact.strip()
+
+
+def _extract_gmail_header(payload: dict[str, Any] | None, header_name: str) -> str | None:
+    """Read a named header (case-insensitive) from a Gmail message payload dict."""
+    if not isinstance(payload, dict):
+        return None
+    headers = payload.get("headers")
+    if not isinstance(headers, list):
+        return None
+    target = header_name.lower()
+    for header in headers:
+        if isinstance(header, dict) and str(header.get("name", "")).lower() == target:
+            val = header.get("value")
+            if isinstance(val, str) and val.strip():
+                return val.strip()
+    return None
+
+
+def _collect_gmail_payload_texts(part: dict[str, Any], plain_parts: list[str], html_parts: list[str]) -> None:
+    """Recursively traverse Gmail payload/parts tree collecting decoded text/plain and text/html bodies."""
+    mime_type = str(part.get("mimeType") or "").lower()
+    body = part.get("body")
+    if isinstance(body, dict):
+        data = body.get("data")
+        if isinstance(data, str) and data.strip():
+            decoded = _decode_base64url(data)
+            if decoded.strip():
+                if mime_type == "text/plain" or (not mime_type and not part.get("parts")):
+                    plain_parts.append(decoded.strip())
+                elif mime_type == "text/html":
+                    stripped = _strip_html_to_text(decoded)
+                    if stripped:
+                        html_parts.append(stripped)
+
+    sub_parts = part.get("parts")
+    if isinstance(sub_parts, list):
+        for sub_part in sub_parts:
+            if isinstance(sub_part, dict):
+                _collect_gmail_payload_texts(sub_part, plain_parts, html_parts)
+
+
+def _decode_gmail_payload(payload: dict[str, Any] | None) -> str:
+    """Extract best plain-text body from a raw Gmail payload object."""
+    if not isinstance(payload, dict):
+        return ""
+    plain_parts: list[str] = []
+    html_parts: list[str] = []
+    _collect_gmail_payload_texts(payload, plain_parts, html_parts)
+    if plain_parts:
+        return "\n\n".join(plain_parts).strip()
+    if html_parts:
+        return "\n\n".join(html_parts).strip()
+    return ""
+
+
+def _resolve_lead_body(request: LeadIngestRequest) -> str:
+    """
+    Resolve lead text with priority:
+    1. Decoded Gmail payload.parts / payload.body (text/plain, then stripped text/html)
+    2. raw_content
+    3. text
+    4. textPlain
+    5. snippet
+    """
+    decoded_payload = _decode_gmail_payload(request.payload)
+    if decoded_payload:
+        return decoded_payload
+
+    for candidate in (request.raw_content, request.text, request.textPlain, request.snippet):
+        if isinstance(candidate, str) and candidate.strip():
+            return candidate.strip()
+
+    return ""
+
+
+class LeadIngestResponse(ExtractedRealEstateLead):
+    """Response returned by POST /api/v1/leads/ingest with persistence metadata and extracted lead fields."""
+
     document_id: UUID
     opportunity_id: UUID
-    job_title: str
-    location: str | None = None
+    document_type: str
     evidence_count: int
-    stage_a_score: float
-    stage_a_priority: str
-    recommendation: str
     status: str
+
+
+real_estate_lead_extractor = RealEstateLeadExtractor()
 
 
 def _resolve_ingest_source_type(source: str) -> SourceType:
@@ -2807,11 +2915,20 @@ def _resolve_ingest_source_type(source: str) -> SourceType:
         return SourceType.MANUAL
 
 
+def _normalize_lead_priority(priority: PriorityTier) -> LeadPriority:
+    """Map internal PriorityTier (including disqualified) onto high | medium | low."""
+    if priority == PriorityTier.HIGH:
+        return "high"
+    if priority == PriorityTier.MEDIUM:
+        return "medium"
+    return "low"
+
+
 @app.post(
     "/api/v1/leads/ingest",
     response_model=LeadIngestResponse,
     tags=["All Leads"],
-    summary="Ingest, extract evidence, and score a real-estate lead",
+    summary="Ingest, extract structured real-estate fields, and score a lead",
 )
 def ingest_real_estate_lead(
     request: LeadIngestRequest,
@@ -2821,9 +2938,11 @@ def ingest_real_estate_lead(
     """
     Single-call real-estate lead intake endpoint for n8n workflows and batch scripts.
 
-    Persists or deduplicates the RawDocument, extracts real-estate Evidence items,
-    evaluates and scores the lead under ApplicationScope.real_estate(), and persists
-    or updates the resulting Opportunity row.
+    Decodes raw Gmail base64url payload.parts when provided (falling back to raw_content,
+    text, textPlain, snippet), persists or deduplicates the RawDocument, extracts structured
+    real-estate fields (intent, BHK, INR budget, Mira Road micro-markets, timeline,
+    contact_name, contact_phone, contact_email, property_address) alongside separate
+    Evidence rows, scores under ApplicationScope.real_estate(), and persists Opportunity.
     """
     try:
         doc_type = DocumentType(request.document_type.strip().lower())
@@ -2833,15 +2952,50 @@ def ingest_real_estate_lead(
             detail=f"Unsupported document_type '{request.document_type}'.",
         ) from exc
 
+    body_text = _resolve_lead_body(request)
+    if not body_text:
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            detail="Lead content must not be empty (provide payload, raw_content, text, textPlain, or snippet).",
+        )
+
+    subject = (
+        request.subject.strip()
+        if isinstance(request.subject, str) and request.subject.strip()
+        else _extract_gmail_header(request.payload, "Subject")
+    )
+    sender = (
+        request.sender.strip()
+        if isinstance(request.sender, str) and request.sender.strip()
+        else _extract_gmail_header(request.payload, "From")
+    )
+
+    combined_content = "\n\n".join(
+        part.strip()
+        for part in (subject or "", body_text)
+        if part and part.strip()
+    )
+
     document = RawDocument(
         source=_resolve_ingest_source_type(request.source),
         document_type=doc_type,
-        raw_content=request.raw_content,
+        raw_content=combined_content,
         source_url=request.source_url,
         collected_at=request.collected_at or datetime.now(timezone.utc),
     )
 
-    extracted_evidence = extractor.extract(document)
+    lead_fields = real_estate_lead_extractor.extract_fields(
+        body_text,
+        subject=subject,
+        sender=sender,
+    )
+    base_evidence = extractor.extract(document)
+    supplemental_evidence = real_estate_lead_extractor.build_supplemental_evidence(
+        document=document,
+        extracted_fields=lead_fields,
+        existing_evidence=base_evidence,
+    )
+    extracted_evidence = [*base_evidence, *supplemental_evidence]
 
     try:
         persisted = persistence_service.persist_document_with_evidence(
@@ -2909,32 +3063,36 @@ def ingest_real_estate_lead(
             detail=f"Failed to persist real-estate lead opportunity: {exc}",
         ) from exc
 
-    ev_title = next(
-        (e.value for e in persisted_evidence if e.category.value == "job_title" and e.value),
-        None,
-    )
-    job_title = resolve_job_title(
-        persisted_doc.raw_content,
-        persisted_doc.source_url or "",
-        ev_title,
-    )
-    loc_vals = [
-        e.value.strip()
-        for e in persisted_evidence
-        if e.category.value == "location" and e.value and e.value.strip()
-    ]
-    location_str = ", ".join(dict.fromkeys(loc_vals)) if loc_vals else None
+    # Prefer freshly extracted micro-markets; fall back to persisted location evidence for duplicates
+    location_area = lead_fields.get("location_area")
+    if not location_area:
+        loc_vals = [
+            e.value.strip()
+            for e in persisted_evidence
+            if e.category.value == "location" and e.value and e.value.strip()
+        ]
+        location_area = ", ".join(dict.fromkeys(loc_vals)) if loc_vals else None
 
     return LeadIngestResponse(
         document_id=persisted_doc.id,
         opportunity_id=saved_opp.id,
-        job_title=job_title,
-        location=location_str,
+        document_type=persisted_doc.document_type.value,
         evidence_count=len(persisted_evidence),
-        stage_a_score=saved_opp.opportunity_score,
-        stage_a_priority=saved_opp.priority.value,
-        recommendation=saved_opp.recommendation.value,
         status=saved_opp.status.value,
+        intent=lead_fields["intent"],  # type: ignore[arg-type]
+        bhk=lead_fields["bhk"],  # type: ignore[arg-type]
+        budget_text=lead_fields["budget_text"],  # type: ignore[arg-type]
+        budget_min_inr=lead_fields["budget_min_inr"],  # type: ignore[arg-type]
+        budget_max_inr=lead_fields["budget_max_inr"],  # type: ignore[arg-type]
+        location_area=location_area,  # type: ignore[arg-type]
+        timeline=lead_fields["timeline"],  # type: ignore[arg-type]
+        contact_name=lead_fields["contact_name"],  # type: ignore[arg-type]
+        contact_phone=lead_fields["contact_phone"],  # type: ignore[arg-type]
+        contact_email=lead_fields["contact_email"],  # type: ignore[arg-type]
+        property_address=lead_fields["property_address"],  # type: ignore[arg-type]
+        stage_a_score=saved_opp.opportunity_score,
+        stage_a_priority=_normalize_lead_priority(saved_opp.priority),
+        recommendation=saved_opp.recommendation.value,
     )
 
 

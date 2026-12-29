@@ -29,6 +29,8 @@ logs/
 artifacts/
 scratch/
 *-diagnostic.txt
+start_backend.bat
+supabase/.temp/
 
 # OS artifacts
 .DS_Store
