@@ -23,7 +23,7 @@ def test_dotenv_path_anchoring(monkeypatch):
     monkeypatch.delenv("SUPABASE_SERVICE_ROLE_KEY", raising=False)
     with tempfile.TemporaryDirectory() as proj_dir, tempfile.TemporaryDirectory() as cwd_dir:
         (Path(proj_dir) / ".env").write_text(
-            "SUPABASE_URL=https://example.supabase.co\nSUPABASE_KEY=test-anon-key-123456\n",
+            "SUPABASE_URL=https://test-project.supabase.co\nSUPABASE_KEY=test-key\n",
             encoding="utf-8",
         )
         monkeypatch.setattr(config_mod, "PROJECT_ROOT", Path(proj_dir))
@@ -31,16 +31,16 @@ def test_dotenv_path_anchoring(monkeypatch):
         try:
             os.chdir(cwd_dir)
             settings = DatabaseSettings.from_env()
-            assert settings.supabase_url == "https://example.supabase.co"
-            assert settings.supabase_key == "test-anon-key-123456"
+            assert settings.supabase_url == "https://test-project.supabase.co"
+            assert settings.supabase_key == "test-key"
         finally:
             os.chdir(original_cwd)
 
 
 def test_startup_retry_recovers_after_transient_failure(monkeypatch):
     """Ensure worker startup retries upon transient network failure and recovers without Supabase writes."""
-    monkeypatch.setenv("SUPABASE_URL", "https://example.supabase.co")
-    monkeypatch.setenv("SUPABASE_KEY", "test-key-1234567890")
+    monkeypatch.setenv("SUPABASE_URL", "https://test-project.supabase.co")
+    monkeypatch.setenv("SUPABASE_KEY", "test-key")
     monkeypatch.setattr(worker, "INIT_RETRY_DELAY_SECONDS", 0.01)
     monkeypatch.setattr(worker, "MAX_INIT_ATTEMPTS", 3)
     monkeypatch.setattr(worker, "_running", True)
@@ -139,8 +139,8 @@ def test_unhandled_exception_hook(monkeypatch):
 
 def test_startup_transient_dns_retries_past_max_attempts_with_exponential_backoff(monkeypatch):
     """Transient getaddrinfo/socket failures must retry past MAX_INIT_ATTEMPTS with capped exponential backoff."""
-    monkeypatch.setenv("SUPABASE_URL", "https://example.supabase.co")
-    monkeypatch.setenv("SUPABASE_KEY", "test-key-1234567890")
+    monkeypatch.setenv("SUPABASE_URL", "https://test-project.supabase.co")
+    monkeypatch.setenv("SUPABASE_KEY", "test-key")
     monkeypatch.setattr(worker, "INIT_RETRY_DELAY_SECONDS", 0.5)
     monkeypatch.setattr(worker, "MAX_INIT_RETRY_DELAY_SECONDS", 4.0)
     monkeypatch.setattr(worker, "MAX_INIT_ATTEMPTS", 2)
