@@ -95,4 +95,11 @@ JOIN public.raw_documents d
     ON d.id = o.source_document_id
 LEFT JOIN ev
     ON ev.source_document_id = d.id
+WHERE COALESCE(d.source_url, '') NOT ILIKE '%example.com%'
+  AND COALESCE(ev.location_area, '') NOT ILIKE '%Austin%'
+  AND COALESCE(ev.email, '') NOT ILIKE '%test-lead@example.com%'
+  AND (
+      NULLIF(TRIM(COALESCE(ev.phone, '')), '') IS NOT NULL
+      OR NULLIF(TRIM(COALESCE(ev.email, '')), '') IS NOT NULL
+  )
 ORDER BY o.evaluated_at DESC;
